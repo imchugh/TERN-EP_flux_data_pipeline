@@ -261,6 +261,22 @@ def _covered_timestamps(
     return master_df, covered.dropna().unique(), files
 
 
+def _matching_layout(
+    slave_path: pathlib.Path,
+    slave_headers: list[list],
+    layouts: dict[pathlib.Path, tuple[list, list[list]]],
+) -> pathlib.Path:
+    """The first file of the group (precedence order) whose headers the slave shares."""
+    for path, (_, headers) in layouts.items():
+        if headers == slave_headers:
+            return path
+    raise ValueError(
+        f"{slave_path.name}: headers match no file of the group "
+        f"({', '.join(path.name for path in layouts)}); a patch must share the "
+        "layout of the master, one of its backups or an existing patch."
+    )
+
+
 def write_toa5_patch(
     master: str | pathlib.Path,
     slaves: list[str | pathlib.Path],
@@ -279,7 +295,14 @@ def write_toa5_patch(
     (which reads master > backups > patches) only ever uses them to fill
     gaps. Slaves are consumed in order; the first to supply a timestamp
     wins. As in ``concatenate_toa5``, records may lie outside the master's
-    own date range, and slaves must match the master's headers and interval.
+    own date range.
+
+    The slaves must all share one header layout, and that layout must be the
+    master's, one of its backups' or an existing patch's (the first match in
+    that order). The patch is written in that file's layout (headers and
+    TOA5 info line) and must match its time step. So records from an earlier
+    logger program, whose layout survives only in a `.backup`, can still be
+    patched in; fluxcore reads every file of a group with its own header.
 
     Alongside the patch, writes `<patch>.yml` recording the master, each
     slave (name, sha256, records contributed), the reason, the author, the
@@ -300,12 +323,14 @@ def write_toa5_patch(
     Returns:
         Report dict: 'patch_file' (Path, or None if there was nothing to
         add), 'records', 'first', 'last', 'slave_contributions'
-        ({filename: n_records}), 'dropped_below_min', and 'checked_against'
-        (names of the files whose timestamps were treated as covered).
+        ({filename: n_records}), 'dropped_below_min', 'checked_against'
+        (names of the files whose timestamps were treated as covered) and
+        'layout_from' (name of the group file whose layout the patch uses).
 
     Raises:
-        ValueError: if `reason` is blank, or a slave's headers or time step
-            don't match the master's.
+        ValueError: if `reason` is blank, the first slave's headers match no
+            file of the group, a later slave's headers differ from the
+            first's, or a slave's time step differs from the matched file's.
         FileExistsError: if the computed patch path already exists.
     """
     if not reason or not reason.strip():
@@ -315,15 +340,27 @@ def write_toa5_patch(
     if min_timestamp is not None:
         min_timestamp = pd.Timestamp(min_timestamp)
 
-    master_info, master_headers = _load_header(master)
     master_df, covered, checked = _covered_timestamps(master, patch_dir)
+    layouts = {path: _load_header(path) for path in checked}
 
     pieces, contributions, dropped_below_min = [], {}, 0
+    layout_from = ref_info = ref_headers = ref_df = None
     for slave_path in slaves:
         _, slave_headers = _load_header(slave_path)
-        validate_headers(master_headers, slave_path, slave_headers, _HEADER_LABELS)
+        if layout_from is None:
+            layout_from = _matching_layout(slave_path, slave_headers, layouts)
+            ref_info, ref_headers = layouts[layout_from]
+            ref_df = (
+                master_df
+                if layout_from == master
+                else load_raw_data(file_path=layout_from, file_format="TOA5")
+            )
+        validate_headers(ref_headers, slave_path, slave_headers, _HEADER_LABELS)
         slave_df = load_raw_data(file_path=slave_path, file_format="TOA5")
-        validate_interval(master_df, slave_df, slave_path)
+        if slave_df.index.dropna().nunique() >= 2:
+            # A single record has no time step to compare (LoggerNet often
+            # leaves one-record files at a program change).
+            validate_interval(ref_df, slave_df, slave_path)
 
         slave_df = slave_df[slave_df.index.notna()]
         slave_df = slave_df[~slave_df.index.duplicated(keep="first")]
@@ -345,6 +382,7 @@ def write_toa5_patch(
         "slave_contributions": contributions,
         "dropped_below_min": dropped_below_min,
         "checked_against": [path.name for path in checked],
+        "layout_from": layout_from.name if layout_from else None,
     }
     if not pieces:
         return report
@@ -366,7 +404,7 @@ def write_toa5_patch(
             raise FileExistsError(f"{path} already exists; not overwriting.")
 
     toa5_writer.write_toa5(
-        data=patch, headers=master_headers, file_path=patch_path, info=master_info
+        data=patch, headers=ref_headers, file_path=patch_path, info=ref_info
     )
     file_io.write_yml_file(
         sidecar_path,
@@ -391,6 +429,7 @@ def write_toa5_patch(
                 for slave_path in slaves
             ],
             "checked_against": report["checked_against"],
+            "layout_from": report["layout_from"],
         },
     )
     return report

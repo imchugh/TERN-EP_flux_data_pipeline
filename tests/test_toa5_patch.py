@@ -15,7 +15,9 @@ HEADERS = [["RECORD", "Ta"], ["RN", "degC"], ["", "Avg"]]
 
 def _write(path: Path, start: str, n: int, value: float, drop=(), headers=HEADERS):
     idx = pd.date_range(start, periods=n, freq="30min", name="TIMESTAMP")
-    df = pd.DataFrame({"RECORD": range(n), "Ta": value}, index=idx)
+    df = pd.DataFrame(
+        {col: range(n) if col == "RECORD" else value for col in headers[0]}, index=idx
+    )
     df = df.drop(pd.to_datetime(list(drop)))
     toa5_writer.write_toa5(data=df, headers=headers, file_path=path)
 
@@ -123,6 +125,45 @@ class WriteToa5PatchTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._patch()
         self.assertFalse(self.patch_dir.exists())
+
+    def test_slave_may_share_a_backups_layout(self):
+        # An earlier logger program: its layout survives only in the backup.
+        old = [["RECORD", "Ta", "RH"], ["RN", "degC", "%"], ["", "Avg", "Avg"]]
+        _write(self.raw / "Site_EC_flux.dat.backup", "2026-01-01", 2, 5.0, headers=old)
+        _write(self.slave, "2026-01-01 12:00", 2, 9.0, headers=old)
+
+        report = self._patch()
+
+        self.assertEqual(report["layout_from"], "Site_EC_flux.dat.backup")
+        self.assertEqual(report["records"], 2)
+        patch_headers = tc._load_header(report["patch_file"])[1]
+        self.assertEqual(patch_headers, old)
+        self.assertEqual(tc._load_header(self.master)[1], HEADERS)
+        sidecar_path = report["patch_file"].with_suffix(".patch.yml")
+        sidecar = yaml.safe_load(sidecar_path.read_text())
+        self.assertEqual(sidecar["layout_from"], "Site_EC_flux.dat.backup")
+
+    def test_master_layout_is_reported_and_slaves_must_agree(self):
+        self.assertEqual(self._patch(dry_run=True)["layout_from"], "Site_EC_flux.dat")
+
+        old = [["RECORD", "Ta", "RH"], ["RN", "degC", "%"], ["", "Avg", "Avg"]]
+        _write(self.raw / "Site_EC_flux.dat.backup", "2026-01-01", 2, 5.0, headers=old)
+        other = self.raw.parent / "other.dat"
+        _write(other, "2026-01-01 12:00", 2, 9.0, headers=old)
+        with self.assertRaises(ValueError):
+            tc.write_toa5_patch(
+                self.master, [self.slave, other], self.patch_dir, reason="mixed"
+            )
+        self.assertFalse(self.patch_dir.exists())
+
+    def test_single_record_slave_needs_no_time_step(self):
+        lone = self.raw.parent / "lone.dat"
+        _write(lone, "2026-01-02 01:00", 1, 3.0)
+        report = tc.write_toa5_patch(
+            self.master, [lone], self.patch_dir, reason="one record"
+        )
+        self.assertEqual(report["records"], 1)
+        self.assertEqual(str(report["first"]), "2026-01-02 01:00:00")
 
 
 if __name__ == "__main__":
