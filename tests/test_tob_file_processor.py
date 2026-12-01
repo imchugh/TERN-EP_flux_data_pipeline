@@ -9,6 +9,9 @@ import datetime as dt
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+
+import pandas as pd
 
 from services.network import tob_file_processor as tfp
 
@@ -72,6 +75,82 @@ class TestArchiveTob3(unittest.TestCase):
         src = self._archive("c.dat", b"afternoon")
         self.assertFalse(src.exists())
         self.assertEqual(self._archived(), [f"{STEM}.dat", f"{STEM}_1.dat"])
+
+    def _archive_superseding(self, name, content, superseded):
+        src = self.tmp_dir / name
+        src.write_bytes(content)
+        tfp._archive_tob3(
+            site=SITE,
+            file=src,
+            freq_str=FREQ_STR,
+            day=DATE,
+            out_base=self.base,
+            supersedes=lambda archived: archived.name in superseded,
+        )
+        return src
+
+    def test_complete_copy_replaces_archived_partial(self):
+        self._archive("a.dat", b"partial")
+        src = self._archive_superseding("b.dat", b"partial+rest", {f"{STEM}.dat"})
+        self.assertFalse(src.exists())
+        self.assertEqual(self._archived(), [f"{STEM}.dat"])
+        self.assertEqual(
+            (self.archive_dir / f"{STEM}.dat").read_bytes(), b"partial+rest"
+        )
+
+    def test_copy_superseding_nothing_still_gets_a_suffix(self):
+        self._archive("a.dat", b"morning")
+        self._archive_superseding("b.dat", b"afternoon", set())
+        self.assertEqual(self._archived(), [f"{STEM}.dat", f"{STEM}_1.dat"])
+
+
+def _frame(start: str, end: str, freq: str = "100ms") -> pd.DataFrame:
+    idx = pd.date_range(start, end, freq=freq)
+    return pd.DataFrame({"Ux": 0.0}, index=idx)
+
+
+class TestCompleteness(unittest.TestCase):
+    def test_full_day_is_complete(self):
+        df = _frame("2025-11-30 00:00:00.1", "2025-12-01 00:00:00", freq="1min")
+        self.assertEqual(tfp._day_complete(df, 30), (dt.date(2025, 11, 30), True))
+
+    def test_day_ending_in_its_last_interval_is_complete(self):
+        df = _frame("2025-11-30 00:00", "2025-11-30 23:45", freq="15min")
+        self.assertTrue(tfp._day_complete(df, 30)[1])
+
+    def test_open_file_stopping_short_is_incomplete(self):
+        df = _frame("2025-11-30 00:00", "2025-11-30 14:10", freq="1min")
+        self.assertEqual(tfp._day_complete(df, 30), (dt.date(2025, 11, 30), False))
+
+    def test_incomplete_day_waits_a_day_then_is_processed(self):
+        day = dt.date(2025, 11, 30)
+        self.assertFalse(tfp._ready(day, False, dt.date(2025, 12, 1)))
+        self.assertTrue(tfp._ready(day, False, dt.date(2025, 12, 2)))
+        self.assertTrue(tfp._ready(day, True, dt.date(2025, 12, 1)))
+
+
+class TestCovers(unittest.TestCase):
+    def setUp(self):
+        self.archived = Path("/archive/x.dat")
+
+    def _covers(self, new, old):
+        with mock.patch.object(tfp.tob, "read_tob", return_value=(old, {})):
+            return tfp._covers(new, self.archived)
+
+    def test_longer_copy_from_same_start_covers_partial(self):
+        old = _frame("2025-11-30 00:00", "2025-11-30 14:00", freq="1min")
+        new = _frame("2025-11-30 00:00", "2025-12-01 00:00", freq="1min")
+        self.assertTrue(self._covers(new, old))
+
+    def test_restart_file_does_not_cover_earlier_file(self):
+        old = _frame("2025-11-30 00:00", "2025-11-30 14:00", freq="1min")
+        new = _frame("2025-11-30 14:30", "2025-12-01 00:00", freq="1min")
+        self.assertFalse(self._covers(new, old))
+
+    def test_unreadable_archive_is_not_covered(self):
+        new = _frame("2025-11-30 00:00", "2025-12-01 00:00", freq="1min")
+        with mock.patch.object(tfp.tob, "read_tob", side_effect=ValueError):
+            self.assertFalse(tfp._covers(new, self.archived))
 
 
 class TestToa5Dir(unittest.TestCase):
