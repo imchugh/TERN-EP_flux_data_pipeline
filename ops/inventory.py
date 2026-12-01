@@ -83,7 +83,9 @@ class DatasetEntry(BaseModel):
     pattern: str | None = None  # glob for datasets of many dated files
     cadence: str | None = None  # expected record or file interval, e.g. 30min
     max_lag: str | None = None  # acceptable delay before the audit flags it
-    logger: str | None = None  # key in configs/vpn_ip.yml
+    logger: str | None = (
+        None  # logger name in the site's configs/network_devices.yml entry
+    )
     retention: Retention = Retention.FOREVER
     note: str | None = None
 

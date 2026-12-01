@@ -11,13 +11,17 @@ STATUS = {key: f"{key}_val" for key in logger_monitor.STATUS_SUBSET}
 
 class TestCheckLoggerStatus(unittest.TestCase):
     def setUp(self):
-        for target, kwargs in [
-            ("SITE_IP", {"new": {"Calperum": {"host": "10.0.0.7"}}}),
-            ("resolve_endpoint", {"return_value": "192.168.7.10"}),
-        ]:
-            patcher = mock.patch.object(logger_monitor, target, **kwargs)
-            patcher.start()
-            self.addCleanup(patcher.stop)
+        devices = mock.Mock()
+
+        def endpoint(site, logger):
+            if site != "Calperum":
+                raise KeyError(site)
+            return "192.168.7.10", 6785
+
+        devices.logger_endpoint.side_effect = endpoint
+        patcher = mock.patch.object(logger_monitor, "DEVICES", devices)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         patcher = mock.patch.object(logger_monitor.logger_functions, "LoggerClient")
         self.client_cls = patcher.start()
         self.addCleanup(patcher.stop)

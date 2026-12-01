@@ -18,34 +18,24 @@ from typing import Any
 
 from fluxtools.datetime_utils import get_utc_now
 from fluxtools.file_io import read_json, write_json
-from infrastructure import config_loader, paths
+from infrastructure import paths
 from infrastructure.connections import PortScanError, scan_tcp_port
+from ops.devices import load_devices
+from ops.inventory import load_inventory
 
 logger = logging.getLogger(__name__)
 
-SITE_IP = config_loader.load_config_file_from_name("vpn_ip")
+# Each site's modem and loggers (configs/network_devices.yml).
+DEVICES = load_devices()
 STATE_DIR = paths.get_local_stream_path(resource="network", stream="state")
 
 DEFAULT_STATE = {"updated_at": None, "sites": {}}
 
-SUBNET_IP = {"gateway": 1, "ec": 100, "soil": 101, "profile": 102}
-LOGGER_DEFAULT_PORT = 6785
-
 
 def connectivity_sites() -> list[str]:
-    """Return site names available for connectivity scanning."""
-    return list(SITE_IP.keys())
-
-
-def resolve_endpoint(vpn_ip: str, logger_type: str = "ec") -> str:
-    """Build the on-site subnet IP for a logger type from its VPN gateway IP."""
-    if logger_type not in SUBNET_IP:
-        raise ValueError(
-            f"Logger type {logger_type} not implemented. "
-            f"Choices: {list(SUBNET_IP.keys())}"
-        )
-    subnet_addr = SUBNET_IP[logger_type]
-    return f"192.168.{vpn_ip.split('.')[-1]}.{subnet_addr}"
+    """Sites to scan: those with a modem whose data TERN holds or collects."""
+    held = set(load_inventory().sites())
+    return [site for site in DEVICES.sites() if site in held]
 
 
 def load_state(path: Path) -> dict[str, Any]:
@@ -81,26 +71,22 @@ def run_site_connectivity(site: str, hardware: str = "gateway") -> dict[str, Any
     runner on failure.
 
     Args:
-        site: Site name as it appears in the VPN IP config.
-        hardware: Hardware type to scan. One of 'gateway', 'ec', 'soil',
-            'profile'. Defaults to 'gateway'.
+        site: Site name as it appears in the device registry.
+        hardware: 'gateway' (the modem's web port) or a logger name in the
+            site's registry entry ('ec', 'soil', 'profile', ...). Defaults to
+            'gateway'.
 
     Returns:
         Dict with keys: reachable, port, latency_ms, error.
 
     Raises:
-        KeyError: If site is not present in the VPN IP config.
+        KeyError: If the site has no modem in the device registry.
     """
-    if site not in SITE_IP:
-        raise KeyError(f"Site {site!r} not found in VPN IP config")
-
-    hardware_config = SITE_IP[site]
-    host = hardware_config["host"]
-    port = hardware_config["port"]
-
-    if hardware != "gateway":
-        host = resolve_endpoint(vpn_ip=host, logger_type=hardware)
-        port = LOGGER_DEFAULT_PORT
+    if hardware == "gateway":
+        modem = DEVICES.modem(site)
+        host, port = str(modem.vpn_ip), modem.web_port
+    else:
+        host, port = DEVICES.logger_endpoint(site, hardware)
 
     try:
         result = scan_tcp_port(host=host, port=port)

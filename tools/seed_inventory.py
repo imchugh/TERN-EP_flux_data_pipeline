@@ -1,7 +1,7 @@
 """One-off: seed configs/data_inventory.yml from what is on disk.
 
 Reads the raw-data folders (/store/Raw_data, /store/Raw_data_TLS), tasks.csv,
-configs/site_metadata.yml (FLUXNET codes for TLS), configs/vpn_ip.yml and
+configs/site_metadata.yml (FLUXNET codes for TLS), configs/network_devices.yml and
 REMOTE_COLLECTED_SITES, and writes a first inventory for review. After review
 the YAML is edited by hand; this script is not meant to be rerun over it
 (it refuses to overwrite unless --force).
@@ -19,6 +19,7 @@ from pathlib import Path
 import yaml
 
 from infrastructure import config_loader, paths
+from ops.devices import load_devices
 from ops.inventory import DATASETS, INVENTORY_NAME, Inventory
 from services.metadata.site_registry import SITE_ALIASES
 
@@ -241,7 +242,7 @@ def build() -> dict:
     tasks = {
         r["Site"]: r for r in csv.DictReader(open(paths.CONFIG_PATH / "tasks.csv"))
     }
-    vpn = config_loader.load_config_file_from_name("vpn_ip") or {}
+    vpn = {s for s in load_devices().sites()}
     codes = tls_codes(set(tasks))
     meta = config_loader.load_config_file_from_name("site_metadata")
     for site in tasks:
@@ -263,7 +264,7 @@ def build() -> dict:
             route=route,
             cadence="30min",
             max_lag=lag,
-            logger=site if site in vpn else None,
+            logger="ec" if site in vpn else None,
         )
         ds["flux_slow_aux"] = tabular_entry(
             site,

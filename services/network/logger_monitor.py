@@ -6,7 +6,7 @@ from typing import Any
 
 from infrastructure import credentials, logger_functions
 from infrastructure.safe_ops import safe_component
-from services.network.connectivity import SITE_IP, resolve_endpoint
+from services.network.connectivity import DEVICES
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ def get_logger_status(
 def check_logger_status(site: str) -> dict[str, Any]:
     """Fetch datalogger status for a named pipeline site.
 
-    Resolves the site's EC logger IP address from the VPN IP config and
+    Resolves the site's EC logger address from the device registry and
     delegates to ``get_logger_status``. A password-protected logger is
     queried with its login from the ``LOGGERS`` section of the secrets file
     (``LOGGERS: {<site>: {USERNAME: admin, PASSWORD: <UID>}}``); sites not
@@ -70,19 +70,16 @@ def check_logger_status(site: str) -> dict[str, Any]:
     since those indicate an operator mistake rather than a runtime failure.
 
     Args:
-        site: Site name as it appears in the VPN IP config.
+        site: Site name as it appears in the device registry.
 
     Returns:
         Dict containing ``model``, each field in ``STATUS_SUBSET``, and
         ``error`` (``None`` on success, error string on failure).
 
     Raises:
-        KeyError: If ``site`` is not present in the VPN IP config.
+        KeyError: If ``site`` has no modem in the device registry.
     """
-    if site not in SITE_IP:
-        raise KeyError(f"Site {site!r} not found in VPN IP config")
-
-    ip_addr = resolve_endpoint(vpn_ip=SITE_IP[site]["host"], logger_type="ec")
+    ip_addr, _ = DEVICES.logger_endpoint(site, "ec")
     auth = credentials.get_login("LOGGERS", site, required=False)
     logger.info(
         "check_logger_status",
