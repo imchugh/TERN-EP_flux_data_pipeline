@@ -454,14 +454,15 @@ MyallValeA:
     max_lag: 2h
     logger: ec
   flux_fast:
-    route: loggernet_pull
-    canonical: local
+    route: operator_upload
+    canonical: remote
+    start: 2023-11-14
+    end: 2025-07-24
+    pattern: TOB3/%Y_%m/TOB3_MyallValeA_50ms_%Y_%m_%d.dat
     cadence: daily
-    max_lag: 2d
-    retention: local_window
-    start: 2025-07-22
-    end: 2025-07-29
-    pattern: '*_Time_Series_*.dat'
+    retention: forever
+    note: 'Not collected: card files handed over once (to 2025-07-24), 20 Hz CR6 Time_Series. Renamed by data day
+      and archived on UQRDM only (Fast/TOB3, rename_manifest.csv), local copy deleted 2026-12-01.'
   cosmoz:
     route: loggernet_pull
     canonical: local
@@ -490,14 +491,15 @@ MyallValeB:
     max_lag: 2h
     logger: ec
   flux_fast:
-    route: loggernet_pull
-    canonical: local
+    route: operator_upload
+    canonical: remote
+    start: 2023-12-05
+    end: 2025-07-24
+    pattern: TOB3/%Y_%m/TOB3_MyallValeB_50ms_%Y_%m_%d.dat
     cadence: daily
-    max_lag: 2d
-    retention: local_window
-    start: 2025-07-23
-    end: 2025-07-29
-    pattern: '*_Time_Series_*.dat'
+    retention: forever
+    note: 'Not collected: card files handed over once (to 2025-07-24), 20 Hz CR6 Time_Series. Renamed by data day
+      and archived on UQRDM only (Fast/TOB3, rename_manifest.csv), local copy deleted 2026-12-01.'
   cosmoz:
     route: loggernet_pull
     canonical: local
