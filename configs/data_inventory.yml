@@ -420,6 +420,18 @@ Litchfield:
     cadence: 30min
     max_lag: 2h
     logger: ec
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    start: 2024-03-20
+    end: null
+    pattern: TOB3/%Y_%m/TOB3_Litchfield_100ms_%Y_%m_%d.dat
+    cadence: daily
+    max_lag: 2d
+    logger: ec
+    retention: local_window
+    note: Collection set up 2026-12-02 (card files 16125.ts_data_<n>.dat; the card holds ~14 months, 27 Sep 2025
+      onwards at setup). Before that only one day (2024-03-20) is held.
   cosmoz:
     route: loggernet_pull
     canonical: local
