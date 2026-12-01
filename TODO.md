@@ -87,7 +87,7 @@ Replacing the legacy `data_constructors.details_constructor` (old repo) with
         then add a daily cron line after midnight (e.g. `5 0 * * *`).
       - `site_info.json`: produced nightly (00:00 cron,
         `construct_site_details_json push_site_details_json`) to
-        `/store/Network/info/site_info.json`, but still pushed to the test
+        `/mnt/Network/info/site_info.json`, but still pushed to the test
         remote (`flux-status-test.tern.org.au`, `network.info` in
         `paths.yml`). To do: repoint that remote at production.
 - [ ] Optional: pre-warm `instrument_registry`'s vocab cache (one `get_context()`

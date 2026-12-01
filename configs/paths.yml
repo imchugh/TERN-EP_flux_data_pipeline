@@ -57,7 +57,7 @@ raw_data_tls:
 
 processed_data:
   base_path:
-    local: /store/Processed_data/<site>
+    local: /mnt/Processed_data/<site>
   stream:
     profile:
       local: Profile
@@ -80,7 +80,7 @@ homogenised_data:
 
 network:
   base_path:
-    local: /store/Network
+    local: /mnt/Network
   stream:
     state:
       local: state
@@ -101,7 +101,7 @@ network:
 
 logs:
   base_path:
-    local: /store/Logs
+    local: /mnt/Logs
   stream:
     network_logs:
       local: Network

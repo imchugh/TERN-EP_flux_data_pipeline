@@ -51,7 +51,7 @@ class TestPullTasks(unittest.TestCase):
         tt.pull_rtmc_images()
         mock_transfer.assert_called_once_with(
             src="OneDrive_UoM:Documents/RTMC/Snapshots",
-            dst=Path("/store/Network/RTMC"),
+            dst=Path("/mnt/Network/RTMC"),
         )
 
 
@@ -80,7 +80,7 @@ class TestPushSiteTasks(unittest.TestCase):
     def test_push_profile_processed(self, mock_transfer):
         tt.push_profile_processed(SITE)
         mock_transfer.assert_called_once_with(
-            src=Path("/store/Processed_data/HowardSprings/Profile"),
+            src=Path("/mnt/Processed_data/HowardSprings/Profile"),
             dst="uqrdm:TERNEP-Q5937/Sites/HowardSprings/Data/Profile/Processed",
         )
 
@@ -144,7 +144,7 @@ class TestPushGlobalTasks(unittest.TestCase):
     def test_push_site_details_json(self, mock_transfer):
         tt.push_site_details_json()
         mock_transfer.assert_called_once_with(
-            src=Path("/store/Network/info/site_info.json"),
+            src=Path("/mnt/Network/info/site_info.json"),
             dst="sftpgo:/web-sites/flux-status-test.tern.org.au/RTMC",
             set_modtime=False,
         )
