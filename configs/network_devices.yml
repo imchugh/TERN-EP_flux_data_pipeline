@@ -4,33 +4,111 @@
 # Migrated 2026-12-01 from vpn_ip.yml and site_connection_details.xlsx.
 
 AliceSpringsMulga:
-  modem: {type: Teltonika RUT955, vpn_ip: 10.8.1.1, subnet: 192.168.1.0/24, web_port: 80, routable: true}
+  modem:
+    type: Teltonika RUT955
+    vpn_ip: 10.8.1.1
+    subnet: 192.168.1.0/24
+    web_port: 80
+    routable: true
   loggers:
-    soil: {model: CR1000XE, serial: '70464', mac: '00:d0:2c:07:13:40', ip: 192.168.1.101, tcp_port: 6785, pakbus_addr: 1}
-    ec: {model: CR6, serial: '18242', mac: '00:d0:2c:08:47:42', ip: 192.168.1.100, tcp_port: 6785, pakbus_addr: 1}
+    soil:
+      model: CR1000XE
+      serial: '70464'
+      mac: 00:d0:2c:07:13:40
+      ip: 192.168.1.101
+      tcp_port: 6785
+      pakbus_addr: 1
+    ec:
+      model: CR6
+      serial: '18242'
+      mac: 00:d0:2c:08:47:42
+      ip: 192.168.1.100
+      tcp_port: 6785
+      pakbus_addr: 1
 AlpinePeatland:
-  modem: {type: Maxon Quadmax, vpn_ip: 10.8.1.65, subnet: 192.168.65.0/24, web_port: 80}
+  modem:
+    type: Maxon Quadmax
+    vpn_ip: 10.8.1.65
+    subnet: 192.168.65.0/24
+    web_port: 80
 Boolcoomatta:
-  modem: {vpn_ip: 10.8.1.68, subnet: 192.168.68.0/24, web_port: 80}
+  modem:
+    vpn_ip: 10.8.1.68
+    subnet: 192.168.68.0/24
+    web_port: 80
 Boyagin:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.2, subnet: 192.168.2.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU, sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.2
+    subnet: 192.168.2.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU
+    sim_provider: Telstra
   loggers:
-    ec: {model: CR3000, serial: '1168', mac: '00:d0:2c:0a:04:90', ip: 192.168.2.100, tcp_port: 6785, pakbus_addr: 11}
-    ec_under: {model: CR3000, serial: '11212', mac: '00:d0:2c:0a:2b:cc', ip: 192.168.2.101, tcp_port: 6787, pakbus_addr: 3}
-    rad: {model: CR1000, serial: '29326', mac: '00:d0:2c:04:72:8e', ip: 192.168.2.102, tcp_port: 6797, pakbus_addr: 12}
-    profile: {model: CR1000, serial: '29335', mac: '00:d0:2c:04:72:97', ip: 192.168.2.103, tcp_port: 6791, pakbus_addr: 8}
-    profile_other: {model: CR3000, serial: '2420', mac: '00:d0:2c:0a:09:74', ip: 192.168.2.104, tcp_port: 6789,
-      pakbus_addr: 9, note: 'no data from this serial on this VM; retired or not collected?'}
-    sif: {model: CR1000X, serial: '21579', mac: '00:d0:2c:06:54:4b', ip: 192.168.2.105, tcp_port: 6788, pakbus_addr: 88,
-      note: 'no data from this serial on this VM; retired or not collected?'}
+    ec:
+      model: CR3000
+      serial: '1168'
+      mac: 00:d0:2c:0a:04:90
+      ip: 192.168.2.100
+      tcp_port: 6785
+      pakbus_addr: 11
+    ec_under:
+      model: CR3000
+      serial: '11212'
+      mac: 00:d0:2c:0a:2b:cc
+      ip: 192.168.2.101
+      tcp_port: 6787
+      pakbus_addr: 3
+    rad:
+      model: CR1000
+      serial: '29326'
+      mac: 00:d0:2c:04:72:8e
+      ip: 192.168.2.102
+      tcp_port: 6797
+      pakbus_addr: 12
+    profile:
+      model: CR1000
+      serial: '29335'
+      mac: 00:d0:2c:04:72:97
+      ip: 192.168.2.103
+      tcp_port: 6791
+      pakbus_addr: 8
+    profile_other:
+      model: CR3000
+      serial: '2420'
+      mac: 00:d0:2c:0a:09:74
+      ip: 192.168.2.104
+      tcp_port: 6789
+      pakbus_addr: 9
+      note: no data from this serial on this VM; retired or not collected?
+    sif:
+      model: CR1000X
+      serial: '21579'
+      mac: 00:d0:2c:06:54:4b
+      ip: 192.168.2.105
+      tcp_port: 6788
+      pakbus_addr: 88
+      note: no data from this serial on this VM; retired or not collected?
 Calperum:
-  modem: {type: Sierra RV50X, vpn_ip: 10.8.1.3, subnet: 192.168.3.0/24, web_port: 80, routable: true, sim_supplier: JCU(6),
-    sim_provider: Telstra, note: 'modem type conflict in the old spreadsheet: Modems sheet said ''Maxon Datamax
-      Lora MA100-1020'''}
+  modem:
+    type: Sierra RV50X
+    vpn_ip: 10.8.1.3
+    subnet: 192.168.3.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(6)
+    sim_provider: Telstra
+    note: 'modem type conflict in the old spreadsheet: Modems sheet said ''Maxon Datamax Lora MA100-1020'''
   loggers:
-    ec: {model: CR1000X, serial: '39833', ip: 192.168.3.100, tcp_port: 6785, pakbus_addr: 1, note: current logger
-        per file headers; the old spreadsheet listed the pre-2024-12 CR3000 4634 (its MAC and table list dropped)}
+    ec:
+      model: CR1000X
+      serial: '39833'
+      ip: 192.168.3.100
+      tcp_port: 6785
+      pakbus_addr: 1
+      note: current logger per file headers; the old spreadsheet listed the pre-2024-12 CR3000 4634 (its MAC and
+        table list dropped)
     soil:
       model: CR1000
       serial: '39530'
@@ -38,29 +116,84 @@ Calperum:
       ip: 192.168.3.101
       tcp_port: 6785
       pakbus_addr: 2
-      tables: [slow_soil2]
+      tables:
+      - slow_soil2
 CowBay:
-  modem: {vpn_ip: 10.8.1.51, subnet: 192.168.51.0/24, web_port: 80}
+  modem:
+    vpn_ip: 10.8.1.51
+    subnet: 192.168.51.0/24
+    web_port: 80
 CumberlandPlain:
-  modem: {vpn_ip: 10.8.1.4, subnet: 192.168.4.0/24, web_port: 80, routable: false}
+  modem:
+    vpn_ip: 10.8.1.4
+    subnet: 192.168.4.0/24
+    web_port: 80
+    routable: false
 Dookie1:
-  modem: {vpn_ip: 10.8.1.63, subnet: 192.168.63.0/24, web_port: 80}
+  modem:
+    vpn_ip: 10.8.1.63
+    subnet: 192.168.63.0/24
+    web_port: 80
 Dookie2:
-  modem: {type: Maxon Quadmax, vpn_ip: 10.8.1.66, subnet: 192.168.66.0/24, web_port: 80, sim_supplier: JCU, sim_provider: Telstra}
+  modem:
+    type: Maxon Quadmax
+    vpn_ip: 10.8.1.66
+    subnet: 192.168.66.0/24
+    web_port: 80
+    sim_supplier: JCU
+    sim_provider: Telstra
 Dookie3:
-  modem: {vpn_ip: 10.8.1.67, subnet: 192.168.67.0/24, web_port: 80}
+  modem:
+    vpn_ip: 10.8.1.67
+    subnet: 192.168.67.0/24
+    web_port: 80
 Fletcherview:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.13, subnet: 192.168.13.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU(12), sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.13
+    subnet: 192.168.13.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(12)
+    sim_provider: Telstra
 Gingin:
-  modem: {type: Maxon Datamax MA100-1010, vpn_ip: 10.8.1.5, subnet: 192.168.5.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU, sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax MA100-1010
+    vpn_ip: 10.8.1.5
+    subnet: 192.168.5.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU
+    sim_provider: Telstra
   loggers:
-    ec: {model: CR1000X, serial: '70466', mac: '00:d0:2c:07:13:42', ip: 192.168.5.100, tcp_port: 6785, pakbus_addr: 1}
-    ancillary: {model: CR1000X, serial: '70461', mac: '00:d0:2c:07:13:3d', ip: 192.168.5.104, tcp_port: 6785, pakbus_addr: 4}
-    soil: {model: CR1000, serial: '6763', mac: '00:d0:2c:04:1a:6b', ip: 192.168.5.101, tcp_port: 26785, pakbus_addr: 2}
+    ec:
+      model: CR1000X
+      serial: '70466'
+      mac: 00:d0:2c:07:13:42
+      ip: 192.168.5.100
+      tcp_port: 6785
+      pakbus_addr: 1
+    ancillary:
+      model: CR1000X
+      serial: '70461'
+      mac: 00:d0:2c:07:13:3d
+      ip: 192.168.5.104
+      tcp_port: 6785
+      pakbus_addr: 4
+    soil:
+      model: CR1000
+      serial: '6763'
+      mac: 00:d0:2c:04:1a:6b
+      ip: 192.168.5.101
+      tcp_port: 26785
+      pakbus_addr: 2
 GreatWesternWoodlands:
-  modem: {type: Maxon Datamax MA100-1010, vpn_ip: 10.8.1.6, subnet: 192.168.6.0/24, web_port: 80, routable: true}
+  modem:
+    type: Maxon Datamax MA100-1010
+    vpn_ip: 10.8.1.6
+    subnet: 192.168.6.0/24
+    web_port: 80
+    routable: true
   loggers:
     ec:
       model: CR3000
@@ -69,7 +202,9 @@ GreatWesternWoodlands:
       ip: 192.168.6.100
       tcp_port: 6785
       pakbus_addr: 1
-      tables: [flux, oneminutemet]
+      tables:
+      - flux
+      - oneminutemet
     ec_under:
       model: CR3000
       serial: '6068'
@@ -77,72 +212,208 @@ GreatWesternWoodlands:
       ip: 192.168.6.101
       tcp_port: 6785
       pakbus_addr: 2
-      tables: [flux, CS650data]
+      tables:
+      - flux
+      - CS650data
       note: no data from this serial on this VM; retired or not collected?
 HowardSprings:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.54, subnet: 192.168.54.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU(3), sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.54
+    subnet: 192.168.54.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(3)
+    sim_provider: Telstra
   loggers:
-    ec: {model: CR1000X, mac: '00:d0:2c:07:13:4b', ip: 192.168.54.100, tcp_port: 6785, serial: '70475', note: serial
-        from file headers (2025 program)}
+    ec:
+      model: CR1000X
+      mac: 00:d0:2c:07:13:4b
+      ip: 192.168.54.100
+      tcp_port: 6785
+      serial: '70475'
+      note: serial from file headers (2025 program)
 Litchfield:
-  modem: {type: Maxon Datamax MA100-1010, vpn_ip: 10.8.1.7, subnet: 192.168.7.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU, sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax MA100-1010
+    vpn_ip: 10.8.1.7
+    subnet: 192.168.7.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU
+    sim_provider: Telstra
   loggers:
-    ec: {model: CR6, serial: '16125', mac: '00:d0:2c:08:3e:fd', ip: 192.168.7.104, tcp_port: 6785, pakbus_addr: 1029}
-    rad: {model: CR3000, serial: '8905'}
-    soil: {model: CR6, serial: '19315', mac: '00:d0:2c:08:4b:73', ip: 192.168.7.100, tcp_port: 6784, pakbus_addr: 1000}
+    ec:
+      model: CR6
+      serial: '16125'
+      mac: 00:d0:2c:08:3e:fd
+      ip: 192.168.7.104
+      tcp_port: 6785
+      pakbus_addr: 1029
+    rad:
+      model: CR3000
+      serial: '8905'
+    soil:
+      model: CR6
+      serial: '19315'
+      mac: 00:d0:2c:08:4b:73
+      ip: 192.168.7.100
+      tcp_port: 6784
+      pakbus_addr: 1000
 Longreach:
-  modem: {vpn_ip: 10.8.1.8, subnet: 192.168.8.0/24, web_port: 80, routable: false}
+  modem:
+    vpn_ip: 10.8.1.8
+    subnet: 192.168.8.0/24
+    web_port: 80
+    routable: false
 MoretonBaySouth:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.60, subnet: 192.168.60.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU(14), sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.60
+    subnet: 192.168.60.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(14)
+    sim_provider: Telstra
 MyallValeA:
-  modem: {type: Sierra RV50X, vpn_ip: 10.8.1.61, subnet: 192.168.61.0/24, web_port: 9443, routable: true}
+  modem:
+    type: Sierra RV50X
+    vpn_ip: 10.8.1.61
+    subnet: 192.168.61.0/24
+    web_port: 9443
+    routable: true
 MyallValeB:
-  modem: {type: Sierra RV50X, vpn_ip: 10.8.1.62, subnet: 192.168.62.0/24, web_port: 9443, routable: true}
+  modem:
+    type: Sierra RV50X
+    vpn_ip: 10.8.1.62
+    subnet: 192.168.62.0/24
+    web_port: 9443
+    routable: true
 Ridgefield:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.57, subnet: 192.168.57.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU(8), sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.57
+    subnet: 192.168.57.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(8)
+    sim_provider: Telstra
 RobsonCreek:
-  modem: {vpn_ip: 10.8.1.9, subnet: 192.168.9.0/24, web_port: 80, routable: false}
+  modem:
+    vpn_ip: 10.8.1.9
+    subnet: 192.168.9.0/24
+    web_port: 80
+    routable: false
   loggers:
-    ec: {ip: 192.168.9.100}
+    ec:
+      ip: 192.168.9.100
 SilverPlains:
-  modem: {type: Sierra RV50X, vpn_ip: 10.8.1.53, subnet: 192.168.53.0/24, web_port: 80, routable: true, note: 'modem
-      type conflict in the old spreadsheet: Modems sheet said ''Maxon Datamax Lora MA100-1020'''}
+  modem:
+    type: Sierra RV50X
+    vpn_ip: 10.8.1.53
+    subnet: 192.168.53.0/24
+    web_port: 80
+    routable: true
+    note: 'modem type conflict in the old spreadsheet: Modems sheet said ''Maxon Datamax Lora MA100-1020'''
   loggers:
-    ec: {model: CR1000X, ip: 192.168.53.100, tcp_port: 6785, pakbus_addr: 1, serial: '70465', note: per file headers
-        (SP_October2025 program); an older CR6 12017 still heads the diagnostic file}
+    ec:
+      model: CR1000X
+      ip: 192.168.53.100
+      tcp_port: 6785
+      pakbus_addr: 1
+      serial: '70465'
+      note: per file headers (SP_October2025 program); an older CR6 12017 still heads the diagnostic file
 SnowGum:
-  modem: {type: Sierra RV50X, vpn_ip: 10.8.1.55, subnet: 192.168.55.0/24, web_port: 9443, routable: true}
+  modem:
+    type: Sierra RV50X
+    vpn_ip: 10.8.1.55
+    subnet: 192.168.55.0/24
+    web_port: 9443
+    routable: true
 SturtPlains:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.56, subnet: 192.168.56.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU(5), sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.56
+    subnet: 192.168.56.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(5)
+    sim_provider: Telstra
 TiTreeEast:
-  modem: {type: Maxon Datamax, vpn_ip: 10.8.1.52, subnet: 192.168.52.0/24, web_port: 80, sim_supplier: JCU, sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax
+    vpn_ip: 10.8.1.52
+    subnet: 192.168.52.0/24
+    web_port: 80
+    sim_supplier: JCU
+    sim_provider: Telstra
   loggers:
-    ec: {model: CR1000X, mac: '00:d0:2c:07:13:3f', ip: 192.168.52.100, tcp_port: 6785, pakbus_addr: 1, serial: '70467',
-      note: 'newest files and fast data are from 70467; older files from 70463 (logger swap ~2025-12?) - check'}
+    ec:
+      model: CR1000X
+      mac: 00:d0:2c:07:13:3f
+      ip: 192.168.52.100
+      tcp_port: 6785
+      pakbus_addr: 1
+      serial: '70467'
+      note: newest files and fast data are from 70467; older files from 70463 (logger swap ~2025-12?) - check
 Tumbarumba:
-  modem: {type: Maxon Quadmax, vpn_ip: 10.8.1.10, subnet: 192.168.10.0/24, web_port: 80, routable: true, sim_supplier: JCU,
-    sim_provider: Telstra}
+  modem:
+    type: Maxon Quadmax
+    vpn_ip: 10.8.1.10
+    subnet: 192.168.10.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU
+    sim_provider: Telstra
 Warra:
-  modem: {vpn_ip: 10.8.1.11, subnet: 192.168.11.0/24, web_port: 80, routable: false}
+  modem:
+    vpn_ip: 10.8.1.11
+    subnet: 192.168.11.0/24
+    web_port: 80
+    routable: false
 Wedgetail:
-  modem: {vpn_ip: 10.8.1.64, subnet: 192.168.64.0/24, web_port: 80}
+  modem:
+    vpn_ip: 10.8.1.64
+    subnet: 192.168.64.0/24
+    web_port: 80
 Wellington:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.59, subnet: 192.168.59.0/24, web_port: 80, routable: true,
-    sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.59
+    subnet: 192.168.59.0/24
+    web_port: 80
+    routable: true
+    sim_provider: Telstra
   loggers:
-    ec: {ip: 192.168.59.100, tcp_port: 6785, pakbus_addr: 1, note: old spreadsheet had 192.168.54.100 (another site's
-        subnet)}
+    ec:
+      ip: 192.168.59.100
+      tcp_port: 6785
+      pakbus_addr: 1
+      note: old spreadsheet had 192.168.54.100 (another site's subnet)
 Whroo:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.14, subnet: 192.168.14.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU(4), sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.14
+    subnet: 192.168.14.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(4)
+    sim_provider: Telstra
 WombatStateForest:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.12, subnet: 192.168.12.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU, sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.12
+    subnet: 192.168.12.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU
+    sim_provider: Telstra
 Yanco:
-  modem: {type: Maxon Datamax Lora MA100-1020, vpn_ip: 10.8.1.58, subnet: 192.168.58.0/24, web_port: 80, routable: true,
-    sim_supplier: JCU(13), sim_provider: Telstra}
+  modem:
+    type: Maxon Datamax Lora MA100-1020
+    vpn_ip: 10.8.1.58
+    subnet: 192.168.58.0/24
+    web_port: 80
+    routable: true
+    sim_supplier: JCU(13)
+    sim_provider: Telstra

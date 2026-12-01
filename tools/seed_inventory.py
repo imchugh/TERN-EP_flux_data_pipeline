@@ -335,7 +335,7 @@ def main(argv=None) -> int:
         f"# Seeded {TODAY} by tools/seed_inventory.py from the raw-data folders,\n"
         "# tasks.csv and site metadata; reviewed and edited by hand since.\n\n"
     )
-    body = yaml.safe_dump(inv, sort_keys=False, default_flow_style=None, width=100)
+    body = yaml.safe_dump(inv, sort_keys=False, default_flow_style=False, width=100)
     OUT.write_text(header + body)
     print(
         f"wrote {OUT}: {len(inv)} sites, {sum(len(v) for v in inv.values())} datasets"

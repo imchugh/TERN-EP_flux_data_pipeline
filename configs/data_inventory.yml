@@ -9,31 +9,56 @@ AliceSpringsMulga:
     canonical: local
     start: 2022-09-09
     end: null
-    files: [AliceSpringsMulga_EC_Status, AliceSpringsMulga_EC_TERNflux, AliceSpringsMulga_EC_slow_core,
-      AliceSpringsMulga_ancl_slow_rain, AliceSpringsMulga_soil_VWC_Param, AliceSpringsMulga_soil_VWC_Param_off_interval,
-      AliceSpringsMulga_soil_soil_microsites, AliceSpringsMulga_soil_soil_microsites_1min]
+    files:
+    - AliceSpringsMulga_EC_Status
+    - AliceSpringsMulga_EC_TERNflux
+    - AliceSpringsMulga_EC_slow_core
+    - AliceSpringsMulga_ancl_slow_rain
+    - AliceSpringsMulga_soil_VWC_Param
+    - AliceSpringsMulga_soil_VWC_Param_off_interval
+    - AliceSpringsMulga_soil_soil_microsites
+    - AliceSpringsMulga_soil_soil_microsites_1min
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    pattern: TOB3/%Y_%m/TOB3_AliceSpringsMulga_100ms_%Y_%m_%d.dat, start: 2025-04-01, end: null}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    pattern: TOB3/%Y_%m/TOB3_AliceSpringsMulga_100ms_%Y_%m_%d.dat
+    start: 2025-04-01
+    end: null
   cosmoz:
     route: loggernet_pull
     canonical: local
     start: 2024-10-10
     end: null
-    files: [AliceSpringsMulga_cosmoz_CRNS, AliceSpringsMulga_cosmoz_CRNS_old, AliceSpringsMulga_cosmoz_Met_30min]
+    files:
+    - AliceSpringsMulga_cosmoz_CRNS
+    - AliceSpringsMulga_cosmoz_CRNS_old
+    - AliceSpringsMulga_cosmoz_Met_30min
     cadence: 1h
     max_lag: 2h
-  tls: {route: instrument_sftp, canonical: local, start: 2026-07-14, end: null, pattern: AU_ASM/TLS/*/data/*.gz,
-    cadence: daily, max_lag: 2d}
+  tls:
+    route: instrument_sftp
+    canonical: local
+    start: 2026-07-14
+    end: null
+    pattern: AU_ASM/TLS/*/data/*.gz
+    cadence: daily
+    max_lag: 2d
 AlpinePeatland:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2024-07-23
     end: null
-    files: [AlpinePeatland_EC_RMY, AlpinePeatland_EC_Status, AlpinePeatland_EC_flux]
+    files:
+    - AlpinePeatland_EC_RMY
+    - AlpinePeatland_EC_Status
+    - AlpinePeatland_EC_flux
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -43,7 +68,9 @@ Boolcoomatta:
     canonical: local
     start: 2025-08-12
     end: null
-    files: [Boolcoomatta_EC_Status, Boolcoomatta_EC_TERNflux]
+    files:
+    - Boolcoomatta_EC_Status
+    - Boolcoomatta_EC_TERNflux
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -53,9 +80,20 @@ Boyagin:
     canonical: local
     start: 2017-10-20
     end: null
-    files: [Boyagin_EC_Status, Boyagin_EC_slow_all, Boyagin_rad_Boyagin_Rad_1, Boyagin_rad_Rad_30, Boyagin_soil_N_Twr_gnd,
-      Boyagin_soil_N_Twr_gnd_Sws, Boyagin_soil_N_Twr_gnd_Ts, Boyagin_soil_N_Twr_gnd_soilEC, Boyagin_soil_S_Twr_gnd,
-      Boyagin_soil_S_Twr_gnd_Sws, Boyagin_soil_S_Twr_gnd_Ts, Boyagin_soil_S_Twr_gnd_soilEC, Boyagin_tip_timer]
+    files:
+    - Boyagin_EC_Status
+    - Boyagin_EC_slow_all
+    - Boyagin_rad_Boyagin_Rad_1
+    - Boyagin_rad_Rad_30
+    - Boyagin_soil_N_Twr_gnd
+    - Boyagin_soil_N_Twr_gnd_Sws
+    - Boyagin_soil_N_Twr_gnd_Ts
+    - Boyagin_soil_N_Twr_gnd_soilEC
+    - Boyagin_soil_S_Twr_gnd
+    - Boyagin_soil_S_Twr_gnd_Sws
+    - Boyagin_soil_S_Twr_gnd_Ts
+    - Boyagin_soil_S_Twr_gnd_soilEC
+    - Boyagin_tip_timer
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -64,17 +102,28 @@ Boyagin:
     canonical: local
     start: 2022-03-11
     end: null
-    files: [Boyagin_ECunder_diagnostic, Boyagin_ECunder_flux]
+    files:
+    - Boyagin_ECunder_diagnostic
+    - Boyagin_ECunder_flux
     cadence: 30min
     max_lag: 2h
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    pattern: TOB3/%Y_%m/TOB3_Boyagin_100ms_%Y_%m_%d.dat, start: 2024-10-01, end: null}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    pattern: TOB3/%Y_%m/TOB3_Boyagin_100ms_%Y_%m_%d.dat
+    start: 2024-10-01
+    end: null
   profile:
     route: loggernet_pull
     canonical: local
     start: 2022-03-23
     end: null
-    files: [Boyagin_CO2_prof_IRGA_avg, Boyagin_CO2_prof_IRGA_avg_new]
+    files:
+    - Boyagin_CO2_prof_IRGA_avg
+    - Boyagin_CO2_prof_IRGA_avg_new
     cadence: null
     max_lag: 2h
 Calperum:
@@ -83,37 +132,81 @@ Calperum:
     canonical: local
     start: 2020-12-07
     end: null
-    files: [Calperum_EC_Status, Calperum_EC_TERNflux, Calperum_EC_slow_core, Calperum_EC_slow_extras,
-      Calperum_EC_slow_flux, Calperum_EC_slow_met, Calperum_EC_slow_rad, Calperum_EC_slow_soil, Calperum_soil_slow_soil2]
+    files:
+    - Calperum_EC_Status
+    - Calperum_EC_TERNflux
+    - Calperum_EC_slow_core
+    - Calperum_EC_slow_extras
+    - Calperum_EC_slow_flux
+    - Calperum_EC_slow_met
+    - Calperum_EC_slow_rad
+    - Calperum_EC_slow_soil
+    - Calperum_soil_slow_soil2
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    pattern: TOB3/%Y_%m/TOB3_Calperum_100ms_%Y_%m_%d.dat, start: 2024-08-01, end: null}
-  tls: {route: instrument_sftp, canonical: local, start: 2026-11-24, end: null, pattern: AU_Cpr/TLS/*/data/*.gz,
-    cadence: daily, max_lag: 2d}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    pattern: TOB3/%Y_%m/TOB3_Calperum_100ms_%Y_%m_%d.dat
+    start: 2024-08-01
+    end: null
+  tls:
+    route: instrument_sftp
+    canonical: local
+    start: 2026-11-24
+    end: null
+    pattern: AU_Cpr/TLS/*/data/*.gz
+    cadence: daily
+    max_lag: 2d
 CowBay:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2024-01-27
     end: null
-    files: [CowBay_CR3000_Flux_f30min, CowBay_EC_Status, CowBay_EC_T30min_all, CowBay_EC_slow_all, CowBay_WS_f30min,
-      CowBay_soil_T30min_all]
+    files:
+    - CowBay_CR3000_Flux_f30min
+    - CowBay_EC_Status
+    - CowBay_EC_T30min_all
+    - CowBay_EC_slow_all
+    - CowBay_WS_f30min
+    - CowBay_soil_T30min_all
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    start: &id001 2025-06-10, end: *id001}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    start: &id001 2025-06-10
+    end: *id001
 CumberlandPlain:
   flux_slow:
     route: operator_upload
     canonical: remote
     start: 2021-01-01
     end: null
-    files: [AIU-2095_EP-Summary, CUP_AUTO_EUC_PAR, CUP_AUTO_EUC_SOILVARS, CUP_AUTO_SBA5, CUP_AUTO_climate,
-      CUP_AUTO_co2profile, CUP_AUTO_flux_data, CUP_AUTO_fuel, CUP_AUTO_radiation, CUP_AUTO_soil, CUP_Top_diagnostic,
-      CumberlandPlain_EP_MASTER, FACELawn_FACE_Rain, ROS_WS_Table15min]
+    files:
+    - AIU-2095_EP-Summary
+    - CUP_AUTO_EUC_PAR
+    - CUP_AUTO_EUC_SOILVARS
+    - CUP_AUTO_SBA5
+    - CUP_AUTO_climate
+    - CUP_AUTO_co2profile
+    - CUP_AUTO_flux_data
+    - CUP_AUTO_fuel
+    - CUP_AUTO_radiation
+    - CUP_AUTO_soil
+    - CUP_Top_diagnostic
+    - CumberlandPlain_EP_MASTER
+    - FACELawn_FACE_Rain
+    - ROS_WS_Table15min
     cadence: 30min
     max_lag: 2d
     logger: ec
@@ -122,18 +215,28 @@ CumberlandPlain:
     canonical: remote
     start: 2021-01-01
     end: 2026-09-02
-    files: [CUP_AUTO_co2profile]
+    files:
+    - CUP_AUTO_co2profile
     cadence: null
     max_lag: 2d
-  tls: {route: instrument_sftp, canonical: local, start: 2026-11-25, end: null, pattern: AU_Cum/TLS/*/data/*.gz,
-    cadence: daily, max_lag: 2d}
+  tls:
+    route: instrument_sftp
+    canonical: local
+    start: 2026-11-25
+    end: null
+    pattern: AU_Cum/TLS/*/data/*.gz
+    cadence: daily
+    max_lag: 2d
 Dookie1:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2024-08-25
     end: null
-    files: [Dookie1_EC_Status, Dookie1_EC_TERNflux, Dookie1_EC_diagnostic]
+    files:
+    - Dookie1_EC_Status
+    - Dookie1_EC_TERNflux
+    - Dookie1_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -143,7 +246,10 @@ Dookie2:
     canonical: local
     start: 2025-08-18
     end: null
-    files: [Dookie2_EC_Status, Dookie2_EC_TERNflux, Dookie2_EC_diagnostic]
+    files:
+    - Dookie2_EC_Status
+    - Dookie2_EC_TERNflux
+    - Dookie2_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -153,7 +259,10 @@ Dookie3:
     canonical: local
     start: 2025-08-18
     end: null
-    files: [Dookie3_EC_Status, Dookie3_EC_TERNflux, Dookie3_EC_diagnostic]
+    files:
+    - Dookie3_EC_Status
+    - Dookie3_EC_TERNflux
+    - Dookie3_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -163,8 +272,14 @@ Fletcherview:
     canonical: local
     start: 2022-01-30
     end: null
-    files: [Fletcherview_EC_Status, Fletcherview_EC_fast_met, Fletcherview_EC_slow_core, Fletcherview_SoilVue_slow_soilvue,
-      Fletcherview_cosmoz_CRNS, Fletcherview_soil_fast_soil, Fletcherview_soil_slow_soil]
+    files:
+    - Fletcherview_EC_Status
+    - Fletcherview_EC_fast_met
+    - Fletcherview_EC_slow_core
+    - Fletcherview_SoilVue_slow_soilvue
+    - Fletcherview_cosmoz_CRNS
+    - Fletcherview_soil_fast_soil
+    - Fletcherview_soil_slow_soil
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -173,20 +288,37 @@ Fletcherview:
     canonical: local
     start: 2023-04-24
     end: null
-    files: [Fletcherview_cosmoz_CRNS]
+    files:
+    - Fletcherview_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
-  tls: {route: instrument_sftp, canonical: local, start: 2026-06-12, end: null, pattern: AU_Fle/TLS/*/data/*.gz,
-    cadence: daily, max_lag: 2d}
+  tls:
+    route: instrument_sftp
+    canonical: local
+    start: 2026-06-12
+    end: null
+    pattern: AU_Fle/TLS/*/data/*.gz
+    cadence: daily
+    max_lag: 2d
 Gingin:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2022-02-11
     end: null
-    files: [Gingin_EC_Rain_05Min, Gingin_EC_Rain_Tips, Gingin_EC_Status, Gingin_EC_TERNflux, Gingin_EC_slow_core,
-      Gingin_EC_slow_flux, Gingin_EC_slow_met, Gingin_EC_slow_rad, Gingin_ancillary_NPMHourly, Gingin_ancillary_ancillary_data,
-      Gingin_soil_Soil_Min30, Gingin_soil_Soil_Min5]
+    files:
+    - Gingin_EC_Rain_05Min
+    - Gingin_EC_Rain_Tips
+    - Gingin_EC_Status
+    - Gingin_EC_TERNflux
+    - Gingin_EC_slow_core
+    - Gingin_EC_slow_flux
+    - Gingin_EC_slow_met
+    - Gingin_EC_slow_rad
+    - Gingin_ancillary_NPMHourly
+    - Gingin_ancillary_ancillary_data
+    - Gingin_soil_Soil_Min30
+    - Gingin_soil_Soil_Min5
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -195,30 +327,51 @@ Gingin:
     canonical: local
     start: 2021-12-18
     end: 2026-10-14
-    files: [Gingin_ECunder_slow_core, Gingin_ECunder_slow_flux, Gingin_ECunder_slow_met, Gingin_ECunder_slow_rad]
+    files:
+    - Gingin_ECunder_slow_core
+    - Gingin_ECunder_slow_flux
+    - Gingin_ECunder_slow_met
+    - Gingin_ECunder_slow_rad
     cadence: 30min
     max_lag: 2h
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    pattern: TOB3/%Y_%m/TOB3_Gingin_100ms_%Y_%m_%d.dat, start: 2024-10-01, end: null,
-    note: 'daily file collection was disabled on the new logger (changeover 2026-10-20); re-enabled 2026-12-01'}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    pattern: TOB3/%Y_%m/TOB3_Gingin_100ms_%Y_%m_%d.dat
+    start: 2024-10-01
+    end: null
+    note: daily file collection was disabled on the new logger (changeover 2026-10-20); re-enabled 2026-12-01
 GreatWesternWoodlands:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2021-09-02
     end: null
-    files: [GreatWesternWoodlands_EC_Status, GreatWesternWoodlands_EC_flux]
+    files:
+    - GreatWesternWoodlands_EC_Status
+    - GreatWesternWoodlands_EC_flux
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    pattern: TOB3/%Y_%m/TOB3_GreatWesternWoodlands_100ms_%Y_%m_%d.dat, start: 2024-08-01, end: null}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    pattern: TOB3/%Y_%m/TOB3_GreatWesternWoodlands_100ms_%Y_%m_%d.dat
+    start: 2024-08-01
+    end: null
   cosmoz:
     route: loggernet_pull
     canonical: local
     start: 2024-07-18
     end: null
-    files: [GreatWesternWoodlands_cosmoz_CRNS]
+    files:
+    - GreatWesternWoodlands_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
 HowardSprings:
@@ -227,22 +380,43 @@ HowardSprings:
     canonical: local
     start: 2022-11-16
     end: null
-    files: [HowardSprings_EC_EnrgyBal, HowardSprings_EC_Status, HowardSprings_EC_TERNflux, HowardSprings_EC_UWAflux,
-      HowardSprings_EC_diagnostic, HowardSprings_EC_flux, HowardSprings_EC_tip_timer]
+    files:
+    - HowardSprings_EC_EnrgyBal
+    - HowardSprings_EC_Status
+    - HowardSprings_EC_TERNflux
+    - HowardSprings_EC_UWAflux
+    - HowardSprings_EC_diagnostic
+    - HowardSprings_EC_flux
+    - HowardSprings_EC_tip_timer
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    pattern: TOB3/%Y_%m/TOB3_HowardSprings_100ms_%Y_%m_%d.dat, start: 2023-12-01, end: 2025-10-02}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    pattern: TOB3/%Y_%m/TOB3_HowardSprings_100ms_%Y_%m_%d.dat
+    start: 2023-12-01
+    end: 2025-10-02
 Litchfield:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2022-06-15
     end: null
-    files: [Litchfield_EC_CosmOz_transfer, Litchfield_EC_EnrgyBal, Litchfield_EC_Status, Litchfield_EC_flux,
-      Litchfield_EC_serial_CosmOz_transfer, Litchfield_EC_serial_EnrgyBal, Litchfield_EC_serial_Sonic_Diag,
-      Litchfield_rad_Rad30m, Litchfield_soil_Soil, Litchfield_soil_temp_RH]
+    files:
+    - Litchfield_EC_CosmOz_transfer
+    - Litchfield_EC_EnrgyBal
+    - Litchfield_EC_Status
+    - Litchfield_EC_flux
+    - Litchfield_EC_serial_CosmOz_transfer
+    - Litchfield_EC_serial_EnrgyBal
+    - Litchfield_EC_serial_Sonic_Diag
+    - Litchfield_rad_Rad30m
+    - Litchfield_soil_Soil
+    - Litchfield_soil_temp_RH
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -251,30 +425,50 @@ Litchfield:
     canonical: local
     start: 2024-12-18
     end: null
-    files: [Litchfield_cosmoz_CRNS]
+    files:
+    - Litchfield_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
-  tls: {route: instrument_sftp, canonical: local, start: 2026-05-22, end: 2026-05-22, pattern: AU_Lit/TLS/*/data/*.gz,
-    cadence: daily, max_lag: 2d}
+  tls:
+    route: instrument_sftp
+    canonical: local
+    start: 2026-05-22
+    end: 2026-05-22
+    pattern: AU_Lit/TLS/*/data/*.gz
+    cadence: daily
+    max_lag: 2d
 MyallValeA:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2023-11-15
     end: null
-    files: [MyallValeA_EC_Diagnostic, MyallValeA_EC_Flux_AmeriFluxFormat, MyallValeA_EC_Flux_CSFormat,
-      MyallValeA_EC_Flux_Notes, MyallValeA_EC_Status, MyallValeA_EC_System_Operatn_Notes]
+    files:
+    - MyallValeA_EC_Diagnostic
+    - MyallValeA_EC_Flux_AmeriFluxFormat
+    - MyallValeA_EC_Flux_CSFormat
+    - MyallValeA_EC_Flux_Notes
+    - MyallValeA_EC_Status
+    - MyallValeA_EC_System_Operatn_Notes
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    start: 2025-07-22, end: 2025-07-29, pattern: '*_Time_Series_*.dat'}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    start: 2025-07-22
+    end: 2025-07-29
+    pattern: '*_Time_Series_*.dat'
   cosmoz:
     route: loggernet_pull
     canonical: local
     start: 2024-11-21
     end: null
-    files: [MyallValeA_cosmoz_CRNS]
+    files:
+    - MyallValeA_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
 MyallValeB:
@@ -283,19 +477,34 @@ MyallValeB:
     canonical: local
     start: 2023-11-22
     end: null
-    files: [MyallValeB_EC_Config_Setting_Notes, MyallValeB_EC_Const_Table, MyallValeB_EC_Diagnostic, MyallValeB_EC_Flux_AmeriFluxFormat,
-      MyallValeB_EC_Flux_CSFormat, MyallValeB_EC_Flux_Notes, MyallValeB_EC_Status, MyallValeB_EC_System_Operatn_Notes]
+    files:
+    - MyallValeB_EC_Config_Setting_Notes
+    - MyallValeB_EC_Const_Table
+    - MyallValeB_EC_Diagnostic
+    - MyallValeB_EC_Flux_AmeriFluxFormat
+    - MyallValeB_EC_Flux_CSFormat
+    - MyallValeB_EC_Flux_Notes
+    - MyallValeB_EC_Status
+    - MyallValeB_EC_System_Operatn_Notes
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    start: 2025-07-23, end: 2025-07-29, pattern: '*_Time_Series_*.dat'}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    start: 2025-07-23
+    end: 2025-07-29
+    pattern: '*_Time_Series_*.dat'
   cosmoz:
     route: loggernet_pull
     canonical: local
     start: 2025-10-01
     end: null
-    files: [MyallValeB_cosmoz_CRNS]
+    files:
+    - MyallValeB_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
 Ridgefield:
@@ -304,8 +513,12 @@ Ridgefield:
     canonical: local
     start: 2016-03-22
     end: null
-    files: [Ridgefield_EC_Status, Ridgefield_EC_slow_all, Ridgefield_soil1_Table1, Ridgefield_soil2_Table1,
-      Ridgefield_soil2_Table2]
+    files:
+    - Ridgefield_EC_Status
+    - Ridgefield_EC_slow_all
+    - Ridgefield_soil1_Table1
+    - Ridgefield_soil2_Table1
+    - Ridgefield_soil2_Table2
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -315,20 +528,35 @@ RobsonCreek:
     canonical: local
     start: 2024-01-27
     end: null
-    files: [RobsonCreek_EC_Status, RobsonCreek_EC_T30min_all, RobsonCreek_soil_T30min_all, Robson_CR3000_Flux_f30min]
+    files:
+    - RobsonCreek_EC_Status
+    - RobsonCreek_EC_T30min_all
+    - RobsonCreek_soil_T30min_all
+    - Robson_CR3000_Flux_f30min
     cadence: 30min
     max_lag: 2h
     logger: ec
-  tls: {route: instrument_sftp, canonical: local, cadence: daily, max_lag: 2d, pattern: AU_Rob/TLS/*/data/*.gz}
+  tls:
+    route: instrument_sftp
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    pattern: AU_Rob/TLS/*/data/*.gz
 SilverPlains:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2022-02-11
     end: null
-    files: [SilverPlains_EC_Config_Setting_Notes, SilverPlains_EC_Const_Table, SilverPlains_EC_Flux_AmeriFluxFormat,
-      SilverPlains_EC_Flux_CSFormat, SilverPlains_EC_Flux_Notes, SilverPlains_EC_Status, SilverPlains_EC_System_Operatn_Notes,
-      SilverPlains_EC_diagnostic]
+    files:
+    - SilverPlains_EC_Config_Setting_Notes
+    - SilverPlains_EC_Const_Table
+    - SilverPlains_EC_Flux_AmeriFluxFormat
+    - SilverPlains_EC_Flux_CSFormat
+    - SilverPlains_EC_Flux_Notes
+    - SilverPlains_EC_Status
+    - SilverPlains_EC_System_Operatn_Notes
+    - SilverPlains_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -338,8 +566,15 @@ SnowGum:
     canonical: local
     start: 2023-11-02
     end: null
-    files: [SnowGum_EC_Const_Table, SnowGum_EC_Diagnostic, SnowGum_EC_EC100_Config_Notes, SnowGum_EC_Flux_AmeriFluxFormat,
-      SnowGum_EC_Flux_CSFormat, SnowGum_EC_Flux_Notes, SnowGum_EC_Status, SnowGum_EC_System_Operatn_Notes]
+    files:
+    - SnowGum_EC_Const_Table
+    - SnowGum_EC_Diagnostic
+    - SnowGum_EC_EC100_Config_Notes
+    - SnowGum_EC_Flux_AmeriFluxFormat
+    - SnowGum_EC_Flux_CSFormat
+    - SnowGum_EC_Flux_Notes
+    - SnowGum_EC_Status
+    - SnowGum_EC_System_Operatn_Notes
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -349,7 +584,11 @@ SturtPlains:
     canonical: local
     start: 2023-02-23
     end: null
-    files: [SturtPlains_EC_EnrgyBal, SturtPlains_EC_Flux, SturtPlains_EC_Status, SturtPlains_EC_tip_timer]
+    files:
+    - SturtPlains_EC_EnrgyBal
+    - SturtPlains_EC_Flux
+    - SturtPlains_EC_Status
+    - SturtPlains_EC_tip_timer
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -359,21 +598,41 @@ TiTreeEast:
     canonical: local
     start: 2025-05-23
     end: null
-    files: [TiTreeEast_EC_Status, TiTreeEast_EC_TERNflux, TiTreeEast_EC_diagnostic, TiTreeEast_EC_slow_core]
+    files:
+    - TiTreeEast_EC_Status
+    - TiTreeEast_EC_TERNflux
+    - TiTreeEast_EC_diagnostic
+    - TiTreeEast_EC_slow_core
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    pattern: TOB3/%Y_%m/TOB3_TiTreeEast_100ms_%Y_%m_%d.dat, start: 2025-12-01, end: 2026-05-02}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    pattern: TOB3/%Y_%m/TOB3_TiTreeEast_100ms_%Y_%m_%d.dat
+    start: 2025-12-01
+    end: 2026-05-02
 Tumbarumba:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2022-11-29
     end: null
-    files: [Tumba_CR1tumb_slow, Tumba_Slow_core, Tumba_Slow_flux, Tumba_Slow_met, Tumba_Slow_rad, Tumba_soil_soilHFandT,
-      Tumbarumba_EC_Status, Tumbarumba_EC_TERNflux, Tumbarumba_EC_diagnostic, Tumbarumba_soil_soilHFandT,
-      Tumbarumba_soil_soilMoisture]
+    files:
+    - Tumba_CR1tumb_slow
+    - Tumba_Slow_core
+    - Tumba_Slow_flux
+    - Tumba_Slow_met
+    - Tumba_Slow_rad
+    - Tumba_soil_soilHFandT
+    - Tumbarumba_EC_Status
+    - Tumbarumba_EC_TERNflux
+    - Tumbarumba_EC_diagnostic
+    - Tumbarumba_soil_soilHFandT
+    - Tumbarumba_soil_soilMoisture
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -382,7 +641,10 @@ Tumbarumba:
     canonical: local
     start: 2025-04-03
     end: 2025-04-24
-    files: [Tumbarumba_CO2Profile_IntAvg, Tumbarumba_CO2Profile_RawData, Tumbarumba_CO2Profile_SiteAvg]
+    files:
+    - Tumbarumba_CO2Profile_IntAvg
+    - Tumbarumba_CO2Profile_RawData
+    - Tumbarumba_CO2Profile_SiteAvg
     cadence: null
     max_lag: 2h
   cosmoz:
@@ -390,19 +652,33 @@ Tumbarumba:
     canonical: local
     start: 2025-06-03
     end: null
-    files: [Tumbarumba_cosmoz_CRNS]
+    files:
+    - Tumbarumba_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
-  tls: {route: instrument_sftp, canonical: local, start: 2026-11-11, end: null, pattern: AU_Tum/TLS/*/data/*.gz,
-    cadence: daily, max_lag: 2d}
+  tls:
+    route: instrument_sftp
+    canonical: local
+    start: 2026-11-11
+    end: null
+    pattern: AU_Tum/TLS/*/data/*.gz
+    cadence: daily
+    max_lag: 2d
 Wedgetail:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2024-06-27
     end: null
-    files: [Wedgetail_EC_Config_Setting_Notes, Wedgetail_EC_Const_Table, Wedgetail_EC_Diagnostic, Wedgetail_EC_Flux_AmeriFluxFormat,
-      Wedgetail_EC_Flux_CSFormat, Wedgetail_EC_Flux_Notes, Wedgetail_EC_Status, Wedgetail_EC_System_Operatn_Notes]
+    files:
+    - Wedgetail_EC_Config_Setting_Notes
+    - Wedgetail_EC_Const_Table
+    - Wedgetail_EC_Diagnostic
+    - Wedgetail_EC_Flux_AmeriFluxFormat
+    - Wedgetail_EC_Flux_CSFormat
+    - Wedgetail_EC_Flux_Notes
+    - Wedgetail_EC_Status
+    - Wedgetail_EC_System_Operatn_Notes
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -412,7 +688,9 @@ Wellington:
     canonical: local
     start: 2023-09-27
     end: null
-    files: [Wellington_EC_Status, Wellington_EC_slow_core]
+    files:
+    - Wellington_EC_Status
+    - Wellington_EC_slow_core
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -422,36 +700,78 @@ Whroo:
     canonical: local
     start: 2023-08-17
     end: null
-    files: [Whroo_EC_Status, Whroo_EC_TERNflux, Whroo_EC_slow_core, Whroo_EC_slow_extras, Whroo_EC_slow_flux,
-      Whroo_EC_slow_met, Whroo_EC_slow_rad, Whroo_soil_Table1]
+    files:
+    - Whroo_EC_Status
+    - Whroo_EC_TERNflux
+    - Whroo_EC_slow_core
+    - Whroo_EC_slow_extras
+    - Whroo_EC_slow_flux
+    - Whroo_EC_slow_met
+    - Whroo_EC_slow_rad
+    - Whroo_soil_Table1
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    start: 2024-11-22, end: 2026-06-11}
-  tls: {route: instrument_sftp, canonical: local, cadence: daily, max_lag: 2d, pattern: AU_Whr/TLS/*/data/*.gz}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    start: 2024-11-22
+    end: 2026-06-11
+  tls:
+    route: instrument_sftp
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    pattern: AU_Whr/TLS/*/data/*.gz
 WombatStateForest:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2024-05-08
     end: null
-    files: [WombatStateForest_EC_CPIStatus, WombatStateForest_EC_Status, WombatStateForest_EC_TERNflux,
-      WombatStateForest_EC_diagnostic, WombatStateForest_soil_Soil]
+    files:
+    - WombatStateForest_EC_CPIStatus
+    - WombatStateForest_EC_Status
+    - WombatStateForest_EC_TERNflux
+    - WombatStateForest_EC_diagnostic
+    - WombatStateForest_soil_Soil
     cadence: 30min
     max_lag: 2h
     logger: ec
-  flux_fast: {route: loggernet_pull, canonical: local, cadence: daily, max_lag: 2d, retention: local_window,
-    start: 2024-09-22, end: 2024-09-25, pattern: TOB*_WombatStateForest_EC_*ms_*_*_*.dat}
-  tls: {route: instrument_sftp, canonical: local, cadence: daily, max_lag: 2d, pattern: AU_Wom/TLS/*/data/*.gz}
+  flux_fast:
+    route: loggernet_pull
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    retention: local_window
+    start: 2024-09-22
+    end: 2024-09-25
+    pattern: TOB*_WombatStateForest_EC_*ms_*_*_*.dat
+  tls:
+    route: instrument_sftp
+    canonical: local
+    cadence: daily
+    max_lag: 2d
+    pattern: AU_Wom/TLS/*/data/*.gz
 Yanco:
   flux_slow:
     route: loggernet_pull
     canonical: local
     start: 2013-08-20
     end: null
-    files: [Yanco_EC_CSAT3_AZIMUTH_Const, Yanco_EC_Calculate, Yanco_EC_Monitoring, Yanco_EC_Status, Yanco_EC_flux,
-      Yanco_Met_AWS_SMTMS_1, Yanco_Met_AWS_SMTMS_2, Yanco_Met_AWS_SMTMS_3, Yanco_Met_AWS_SMTMS_4]
+    files:
+    - Yanco_EC_CSAT3_AZIMUTH_Const
+    - Yanco_EC_Calculate
+    - Yanco_EC_Monitoring
+    - Yanco_EC_Status
+    - Yanco_EC_flux
+    - Yanco_Met_AWS_SMTMS_1
+    - Yanco_Met_AWS_SMTMS_2
+    - Yanco_Met_AWS_SMTMS_3
+    - Yanco_Met_AWS_SMTMS_4
     cadence: 30min
     max_lag: 2h
     logger: ec
