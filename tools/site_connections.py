@@ -5,7 +5,8 @@
     python -m tools.site_connections --list                # sites in the registry
 
 Facts come from configs/network_devices.yml, secrets from the secrets file
-(MODEMS, LOGGERS, PAKBUS, SIMS). Secrets are printed to this terminal only:
+(MODEMS, LOGGERS.<site>.<logger>, PAKBUS, SIMS). Secrets are printed to this
+terminal only:
 never pipe them into logs or tickets.
 """
 
@@ -93,7 +94,8 @@ def show(site: str, with_secrets: bool = False) -> str:
             ):
                 if pk.get(key):
                     out.append(_line(label, pk[key]))
-            if name == "ec" and (http := secrets.get("LOGGERS", {}).get(site)):
+            http = secrets.get("LOGGERS", {}).get(site, {}).get(name)
+            if http:
                 out.append(
                     _line(
                         "HTTP login", f"{http.get('USERNAME')} / {http.get('PASSWORD')}"

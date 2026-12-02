@@ -453,6 +453,13 @@ WombatStateForest:
     routable: true
     sim_supplier: JCU
     sim_provider: Telstra
+  loggers:
+    ec:
+      model: CR6
+      serial: '13567'
+      ip: 192.168.12.161
+      note: 'TEMPORARY address (2026-12-02): stand-in cheap modem whose IP reservation isn''t working; the usual
+        EC address is 192.168.12.100 - revert when the proper modem is back'
 Yanco:
   modem:
     type: Maxon Datamax Lora MA100-1020

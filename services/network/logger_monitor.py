@@ -59,7 +59,7 @@ def check_logger_status(site: str) -> dict[str, Any]:
     Resolves the site's EC logger address from the device registry and
     delegates to ``get_logger_status``. A password-protected logger is
     queried with its login from the ``LOGGERS`` section of the secrets file
-    (``LOGGERS: {<site>: {USERNAME: admin, PASSWORD: <UID>}}``); sites not
+    (``LOGGERS: {<site>: {ec: {USERNAME: admin, PASSWORD: <UID>}}}``); sites not
     listed there are queried without one. Network and API errors are caught and
     returned as a ``NULL_RESULT`` with the ``error`` key populated, so the
     output shape is always identical regardless of reachability. This allows
@@ -80,7 +80,7 @@ def check_logger_status(site: str) -> dict[str, Any]:
         KeyError: If ``site`` has no modem in the device registry.
     """
     ip_addr, _ = DEVICES.logger_endpoint(site, "ec")
-    auth = credentials.get_login("LOGGERS", site, required=False)
+    auth = credentials.get_login("LOGGERS", site, "ec", required=False)
     logger.info(
         "check_logger_status",
         extra={"site": site, "ip_addr": ip_addr, "authenticated": auth is not None},

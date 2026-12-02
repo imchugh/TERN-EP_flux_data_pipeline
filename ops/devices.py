@@ -6,7 +6,7 @@ tables). Secrets for the same devices live in the secrets file
 (``infrastructure.credentials``), keyed by the same site and logger names:
 
     MODEMS:  {<site>: {USERNAME, PASSWORD[, ALT]}}     modem web logins
-    LOGGERS: {<site>: {USERNAME, PASSWORD}}            logger HTTP API logins
+    LOGGERS: {<site>: {<logger>: {USERNAME, PASSWORD}}} logger HTTP API logins
     PAKBUS:  {<site>: {<logger>: {TCP_PASSWORD, ENCRYPTION_KEY}}}
     SIMS:    {<site>: {NUMBER}}
 
@@ -30,9 +30,11 @@ from infrastructure.config_loader import load_config_file_from_name
 
 DEVICES_NAME = "network_devices"
 
-# Fallback logger address on a site's subnet when the registry gives none:
-# 192.168.<last octet of the VPN IP>.<host>.
-DEFAULT_LOGGER_HOST = {"ec": 100, "soil": 101, "profile": 102}
+# Address convention on a site's subnet (192.168.<last octet of the VPN IP>.x):
+# EC logger .100, soil .101, profile .103, any other logger a free address in
+# .100-.109. Used as the fallback when the registry gives a logger no address;
+# a few sites don't follow it, so the registry's own address always wins.
+DEFAULT_LOGGER_HOST = {"ec": 100, "soil": 101, "profile": 103}
 DEFAULT_LOGGER_PORT = 6785
 
 
@@ -107,7 +109,7 @@ class NetworkDevices(RootModel[dict[str, SiteDevices]]):
         """(ip, tcp port) of a site's logger.
 
         The registry's address where it has one; otherwise the subnet
-        convention (192.168.<VPN last octet>.<100 ec | 101 soil | 102 profile>,
+        convention (192.168.<VPN last octet>.<100 ec | 101 soil | 103 profile>,
         port 6785).
         """
         lg = self.root[site].loggers.get(logger) if site in self.root else None

@@ -33,7 +33,7 @@ class TestCheckLoggerStatus(unittest.TestCase):
             logger_monitor.credentials, "get_login", return_value=login
         ) as get_login:
             result = logger_monitor.check_logger_status("Calperum")
-        get_login.assert_called_once_with("LOGGERS", "Calperum", required=False)
+        get_login.assert_called_once_with("LOGGERS", "Calperum", "ec", required=False)
         return result
 
     def test_login_from_secrets_is_sent(self):

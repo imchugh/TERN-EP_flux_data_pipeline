@@ -7,10 +7,13 @@ service. A section is either a single login::
 
     SITE_DETAILS: {USERNAME: ..., PASSWORD: ...}
 
-or a mapping of named logins, e.g. one per site::
+or a mapping of named logins, nested as deep as needed, e.g. one per
+logger at each site (logger names as in configs/network_devices.yml)::
 
     LOGGERS:
-      Calperum: {USERNAME: admin, PASSWORD: <logger UID>}
+      Gingin:
+        ec: {USERNAME: admin, PASSWORD: <logger UID>}
+        ancillary: {USERNAME: admin, PASSWORD: <logger UID>}
 
 Never log the values returned here.
 """
@@ -34,15 +37,14 @@ def load_secrets() -> dict:
     return config_loader.load_config_file(file=secrets_path()) or {}
 
 
-def get_login(
-    section: str, entry: str | None = None, *, required: bool = True
-) -> Login | None:
+def get_login(section: str, *entries: str, required: bool = True) -> Login | None:
     """Return a ``(USERNAME, PASSWORD)`` login from the secrets file.
 
     Args:
         section: Top-level section name (e.g. ``'SITE_DETAILS'``).
-        entry: Named login within the section (e.g. a site name), for
-            sections that hold several. None for a single-login section.
+        *entries: Path to a named login within the section, e.g. a site and
+            a logger name (``'Gingin', 'ancillary'``). None for a
+            single-login section.
         required: If True, a missing section or entry raises; if False it
             returns None (for services where only some targets need a login).
 
@@ -54,10 +56,10 @@ def get_login(
         ValueError: if the login is present but not a USERNAME/PASSWORD
             mapping (raised even when not ``required``).
     """
-    where = section if entry is None else f"{section}.{entry}"
+    where = ".".join((section, *entries))
     login = load_secrets().get(section)
-    if login is not None and entry is not None:
-        login = login.get(entry)
+    for entry in entries:
+        login = login.get(entry) if isinstance(login, dict) else None
     if login is None:
         if required:
             raise KeyError(f"No login {where!r} in {secrets_path()}")
