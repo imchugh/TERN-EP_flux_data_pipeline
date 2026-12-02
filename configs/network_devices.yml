@@ -386,10 +386,13 @@ Wellington:
     sim_provider: Telstra
   loggers:
     ec:
+      model: CR6
+      serial: '18063'
       ip: 192.168.59.100
       tcp_port: 6785
       pakbus_addr: 1
-      note: old spreadsheet had 192.168.54.100 (another site's subnet)
+      note: 'address confirmed 2026-12-02: the logger at 192.168.59.100 reports CR6 18063 (EC-Wellington-v5), matching
+        the site''s files; the old spreadsheet had 192.168.54.100 (HowardSprings'' EC logger)'
 Whroo:
   modem:
     type: Maxon Datamax Lora MA100-1020
