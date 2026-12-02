@@ -96,12 +96,11 @@ Replacing the legacy `data_constructors.details_constructor` (old repo) with
       before the `lru_cache` catches up (self-resolves in ~8-10s, not
       currently a real problem, but same root cause likely affects
       `state_task_orchestrator`'s other concurrent site tasks too).
-- [ ] `tasks/transfer_tasks.py::push_status_geojson` (pushes `GEOJSON_PATH` to
-      the same sftpgo remote as `push_details_json`) likely has the same
-      `SetModTime` bug just fixed in `push_details_json` — it doesn't pass
-      `set_modtime=False` either. Not yet exercised/confirmed broken (its
-      source file already exists), and not fixed — flagged only, since it
-      wasn't part of what was asked.
+- [x] `tasks/transfer_tasks.py::push_status_geojson` and `push_rtmc_images`
+      had the same sftpgo `SetModTime` bug as `push_details_json`; both now pass
+      `set_modtime=False` (2026-12-02). `push_rtmc_images` was the visible one:
+      every changed image failed at its last step, so the website's RTMC images
+      had been stale since ~July 2026.
 
 ### Decided against
 

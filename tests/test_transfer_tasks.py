@@ -200,7 +200,18 @@ class TestPushGlobalTasks(unittest.TestCase):
         mock_transfer.assert_called_once_with(
             src=Path("/opt/TERN_EP/network/state/network_state.json"),
             dst="sftpgo:/web-sites/flux-status-test.tern.org.au/RTMC",
+            set_modtime=False,
         )
+
+    def test_push_rtmc_images_never_sets_modtime(self):
+        # The status website's SFTP server rejects SetModTime (SSH_FX_OP_UNSUPPORTED).
+        with patch(PATCH) as mock_transfer:
+            tt.push_rtmc_images()
+        kwargs = mock_transfer.call_args.kwargs
+        self.assertEqual(
+            kwargs["dst"], "sftpgo:/web-sites/flux-status-test.tern.org.au/RTMC"
+        )
+        self.assertIs(kwargs["set_modtime"], False)
 
 
 class TestRemoteAlias(unittest.TestCase):

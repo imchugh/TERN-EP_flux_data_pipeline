@@ -183,6 +183,7 @@ def push_status_geojson() -> None:
     rclone_transfer.transfer(
         src=GEOJSON_PATH,
         dst=paths.get_remote_stream_path("network", "status"),
+        set_modtime=False,
     )
 
 
@@ -202,5 +203,10 @@ def push_legacy_status_geojson() -> None:
 
 @register
 def push_rtmc_images() -> None:
-    """Push RTMC snapshot images from local staging to the destination remote."""
-    _push("network", "rtmc_push")
+    """Push RTMC snapshot images from local staging to the destination remote.
+
+    The status website's SFTP server can't set modification times; with
+    them on, a changed image failed at its last step and the site kept
+    showing the old one. Content is still compared by checksum.
+    """
+    _push("network", "rtmc_push", set_modtime=False)
