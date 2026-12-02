@@ -18,6 +18,7 @@ LOCAL_TOPS = {
     "domain",
     "fluxtools",
     "infrastructure",
+    "ops",
     "services",
     "orchestration",
     "tasks",
