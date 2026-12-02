@@ -22,6 +22,7 @@ infrastructure.tob_codec on real files.
 """
 
 import hashlib
+import struct
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -423,18 +424,49 @@ def index_tob3_file(path: str | Path, max_skew_days: float = 2.0) -> RecordIndex
         near = np.abs(t0 - med) <= np.timedelta64(int(max_skew_days * 86_400_000), "ms")
         dropped = int((~near).sum())
         f, t0 = f[near], t0[near]
-    # Records held per frame. A part-filled (minor) frame carries flags
-    # (0xC000 seen) and, in the footer's low 11 bits, the number of unused
-    # bytes at the end of the frame; checked against the next frame's record
-    # number (CR1000X, CR6, CR3000 files). A zero offset means a full frame.
-    unused = f["foot"].astype("int64") & 0x07FF
-    n_rec = np.full(len(f), per_frame, dtype="int64")
-    part = unused != 0
-    n_rec[part] = np.clip((framesize - unused[part] - 16) // recsize, 0, per_frame)
-    frame_of = np.repeat(np.arange(len(f)), n_rec)
+    # Blocks of records: (start time, first record, count). A frame whose
+    # footer lacks the M flag (0x8000) is one full block under the frame
+    # header. With M set, the frame holds minor frames, each [header]
+    # [records][footer] with its size in the footer's low 11 bits, found by
+    # walking back from the frame's end; E-flagged (0x4000) ones are empty
+    # filler. Each minor frame's header has its own timestamp and record
+    # number. Checked on CR1000X, CR6 and CR3000 files.
+    full = (f["foot"] & 0x8000) == 0
+    b_t0 = [t0[full]]
+    b_rec = [f["rec"][full].astype("int64")]
+    b_n = [np.full(int(full.sum()), per_frame, dtype="int64")]
+    b_pos = [np.flatnonzero(full).astype("float64")]
+    for i in np.flatnonzero(~full):
+        raw = f[i].tobytes()
+        stamps = (stamp, 0xFFFF - stamp)
+        end, parts = framesize, []
+        while end > 0:
+            foot, val = struct.unpack_from("<HH", raw, end - 4)
+            size = foot & 0x07FF
+            if val not in stamps or not foot & 0x8000 or not size or size > end:
+                break
+            if not foot & 0x4000:
+                sec, sub, rec0 = struct.unpack_from("<3I", raw, end - size)
+                n_part = min((size - 16) // recsize, per_frame)
+                if n_part > 0:
+                    t = TOB3_EPOCH + np.int64(sec) * 1000 * MS
+                    t += np.int64(int(sub * res * 1000)) * MS
+                    parts.append((t, rec0, n_part))
+            end -= size
+        for j, (t, rec0, n_part) in enumerate(reversed(parts)):
+            b_pos.append(np.array([i + j / (len(parts) + 1)]))
+            b_t0.append(np.array([t]))
+            b_rec.append(np.array([rec0], dtype="int64"))
+            b_n.append(np.array([n_part], dtype="int64"))
+    blk_t0 = np.concatenate(b_t0)
+    blk_rec = np.concatenate(b_rec)
+    n_rec = np.concatenate(b_n)
+    order = np.argsort(np.concatenate(b_pos), kind="stable")  # file order
+    blk_t0, blk_rec, n_rec = blk_t0[order], blk_rec[order], n_rec[order]
+    frame_of = np.repeat(np.arange(len(n_rec)), n_rec)
     k = np.arange(len(frame_of)) - np.repeat(np.cumsum(n_rec) - n_rec, n_rec)
-    ts = t0[frame_of] + (k * step_ms).astype("int64") * MS
-    rec = f["rec"].astype("int64")[frame_of] + k
+    ts = blk_t0[frame_of] + (k * step_ms).astype("int64") * MS
+    rec = blk_rec[frame_of] + k
     del frames
     info = dict(
         zip(

@@ -392,95 +392,71 @@ def read_cs_tob3(file_obj, meta,
     rec, recfoot, rechdr, timerec = [], [], [], []
     framecnt = 0
 
-    while file_obj.tell() != filesize-fhdrsize-subrecsizes * n_rec_frame-ffootsize:
+    # Local fix (2026-12-02), departing from upstream. The frame loop used
+    # to stop one frame early, so every file's final frame was dropped, and
+    # it mis-parsed part-filled frames, losing records and shifting later
+    # values onto the wrong timestamps. Frames are now walked by position
+    # until less than a whole frame remains.
+    #
+    # A frame's footer is 16 bits of flags/offset plus the validation stamp.
+    # With the M flag (0x8000) clear the frame is one block of records under
+    # the frame header. With M set, the frame holds one or more minor frames,
+    # each [header][records][footer], whose footer's low 11 bits give that
+    # minor frame's size in bytes; they are found by walking back from the
+    # frame's end. Minor frames flagged E (0x4000) are empty filler. Each
+    # minor frame's own header carries its timestamp and first record number
+    # (they need not continue the previous minor frame's spacing). Checked on
+    # CR1000X, CR6 and CR3000 files; fluxtools/record_index.py does the same.
+    framelen = int(framesize)
+    framestart = recbegin
+    while filesize - framestart >= framelen:
 
-
-        binary_fhdr = file_obj.read(fhdrsize)
-
-        if not binary_fhdr or len(binary_fhdr) < fhdrsize:
-            # end of file reached (file_obj.read returns an emptry string)
-            # the footer below should be unneeded but we leave it in case
-            # the  TOB3 is strange (which it is)
-            print(binary_fhdr,fhdrsize,len(binary_fhdr))
-            break
-
-        rechdr.append(struct.unpack_from(fhdr, binary_fhdr))
-        inpos = file_obj.tell()
-        outpos = file_obj.seek(inpos + subrecsizes * n_rec_frame)
-        binary_footer = file_obj.read(ffootsize)
-
-        if not binary_footer or len(binary_footer) < ffootsize:
-            # end of file reached (file_obj.read returns an emptry string)
-            break
-
-        x = struct.unpack_from(ffoot, binary_footer)
-
+        file_obj.seek(framestart)
+        frame = file_obj.read(framelen)
+        thisframe = framestart
+        framestart += framelen
         framecnt += 1
-        if x[1] in validation:
-            file_obj.seek(inpos)
-            if x[0] != 0:
-                # this is a minor frame
 
+        x = struct.unpack_from(ffoot, frame, framelen - ffootsize)
+        if x[1] not in validation:
+            continue
+
+        if not x[0] & 0x8000:
+            blocks = [(0, framelen)]
+        else:
+            blocks = []
+            end = framelen
+            while end > 0:
+                y = struct.unpack_from(ffoot, frame, end - ffootsize)
+                size = y[0] & 0x07FF
+                if y[1] not in validation or not y[0] & 0x8000 or not size or size > end:
+                    break
+                if not y[0] & 0x4000:
+                    blocks.append((end - size, size))
+                end -= size
+            blocks.reverse()
+
+        for blockstart, blocksize in blocks:
+            hdr = struct.unpack_from(fhdr, frame, blockstart)
+            rechdr.append(hdr)
+            n_block_rec = min((blocksize - fhdrsize - ffootsize) // subrecsizes, n_rec_frame)
+            if n_block_rec <= 0:
+                continue
+            file_obj.seek(thisframe + blockstart + fhdrsize)
+            for _ in range(n_block_rec):
                 temprec = []
-                for ii in range(n_rec_frame):
-
-                    minrec = []
-
-                    for iii in pyformat:
-                        recsize = struct.Struct(iii).size
-                        one_record = struct.unpack_from(iii, file_obj.read(recsize))[0]
-
-                        if iii == '>H':
-                            one_record = fp22float(one_record)
-                        if iii[-1] == 's':
-                            one_record = one_record.decode('unicode_escape')
-                        minrec.append(one_record)
-
-                    y = struct.unpack_from(ffoot, file_obj.read(ffootsize))
-
-                    if y[1] in validation:
-                        if y[0] == 0:
-                            minor_rec = 0
-                        else:
-                            offset = (bin(y[0]))
-                            sizeoffset = offset[6:]  # 4+2 for the 0b
-                            minor_rec = (int(sizeoffset, 2) - ffootsize - fhdrsize)
-                        n_minor_rec = minor_rec // subrecsizes
-                        # compare to ii+1 because the n_minor_rec is the full number
-                        # whereas the ii is from the range and starts at 0
-                        if n_minor_rec == (ii+1):
-                            rec.extend(temprec)
-                            recordnumber.extend(range(rechdr[-1][2], rechdr[-1][2] + n_minor_rec))
-                            seconds.extend(
-                                rechdr[-1][0] + (i * subrec_step + subrec_scale * rechdr[-1][1]) for i in
-                                range(n_minor_rec))
-                            file_obj.seek(outpos + ffootsize)
-                            # this breaks the for loop
-                            break
-                    else:
-                        temprec.append(minrec)
-                        # +1 on ii because at the end of this loopiteration
-                        # the ii is not yet increased but we read the record
-                        # and need to move on further
-                        file_obj.seek(inpos + (ii+1) * subrecsizes)
-            else:
-                # this is a major frame, easy
-                for _ in range(n_rec_frame):
-                    temprec = []
-                    for iii in pyformat:
-                        one_record = struct.unpack_from(iii, file_obj.read(struct.Struct(iii).size))[0]
-                        if iii[-1] == 's':
-                            one_record = one_record.decode('unicode_escape')
-                        if iii == '>H':
-                            one_record = fp22float(one_record)
-                        temprec.append(one_record)
-
-                    rec.append(temprec)
-                recordnumber.extend(range(rechdr[-1][2], rechdr[-1][2] + n_rec_frame))
-                seconds.extend(
-                    rechdr[-1][0] + (i * subrec_step + subrec_scale * rechdr[-1][1]) for i in
-                    range(n_rec_frame))
-                file_obj.seek(outpos + ffootsize)
+                for iii in pyformat:
+                    one_record = struct.unpack_from(iii, file_obj.read(struct.Struct(iii).size))[0]
+                    if iii[-1] == 's':
+                        one_record = one_record.decode('unicode_escape')
+                    if iii == '>H':
+                        one_record = fp22float(one_record)
+                    temprec.append(one_record)
+                rec.append(temprec)
+            recordnumber.extend(range(hdr[2], hdr[2] + n_block_rec))
+            seconds.extend(
+                hdr[0] + (i * subrec_step + subrec_scale * hdr[1]) for i in
+                range(n_block_rec))
     timestamp = [
         read_cs_convert_tob3_daterec(seconds[ii])
         for ii, i in enumerate(seconds)

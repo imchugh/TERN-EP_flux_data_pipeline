@@ -26,9 +26,13 @@ def _toa5(rows, header=True):
 
 
 def _tob3(path, frames, framesize=64, step="100 MSEC", stamp=1000):
-    """Write a TOB3 file: 2 IEEE4 fields per record (8 bytes).
+    """Write a TOB3 file: 2 IEEE4B fields per record (8 bytes).
 
-    frames = [(t0, rec0, unused)].
+    Each frame is either (t0, rec0), a full frame, or a list of minor
+    frames [(t0, rec0, n_records), ...] laid out as loggers write them:
+    each minor frame is [header][records][footer] with its byte size in
+    the footer (M flag), and empty filler (M|E flags) closes the frame.
+    Every record's fields hold its record number, so values can be checked.
     """
     recsize = 8
     per = (framesize - 16) // recsize
@@ -41,17 +45,35 @@ def _tob3(path, frames, framesize=64, step="100 MSEC", stamp=1000):
         '"IEEE4B","IEEE4B"',
     ]
     epoch = np.datetime64("1990-01-01T00:00:00", "ms")
+
+    def block(t0, rec0, n):
+        ms = int((np.datetime64(t0, "ms") - epoch) / np.timedelta64(1, "ms"))
+        sec, sub = divmod(ms, 1000)
+        body = b"".join(struct.pack(">ff", r, -r) for r in range(rec0, rec0 + n))
+        return struct.pack("<III", sec, sub * 10, rec0) + body
+
     with open(path, "wb") as fh:
         fh.write(("\r\n".join(head) + "\r\n").encode())
-        for t0, rec0, unused in frames:
-            ms = int((np.datetime64(t0, "ms") - epoch) / np.timedelta64(1, "ms"))
-            sec, sub = divmod(ms, 1000)
-            fh.write(struct.pack("<III", sec, sub * 10, rec0))
-            fh.write(b"\0" * (per * recsize))
-            foot = (0xC000 | unused) if unused else 0
-            fh.write(struct.pack("<HH", foot, stamp))
+        for frame in frames:
+            if isinstance(frame, tuple):
+                fh.write(block(*frame, per) + struct.pack("<HH", 0, stamp))
+                continue
+            raw = b""
+            for t0, rec0, n in frame:
+                size = 16 + n * recsize
+                raw += block(t0, rec0, n) + struct.pack("<HH", 0x8000 | size, stamp)
+            fill = framesize - len(raw)
+            raw += b"\0" * (fill - 4) + struct.pack("<HH", 0xC000 | fill, stamp)
+            fh.write(raw)
         fh.write(b"\xff" * framesize)  # erased card space after the data
     return per
+
+
+MINOR_FRAMES = [
+    ("2026-01-01T00:00:00.1", 1),
+    ("2026-01-01T00:00:00.7", 7),
+    [("2026-01-01T00:00:01.3", 13, 2), ("2026-01-01T00:00:01.6", 15, 1)],
+]
 
 
 class Toa5TestCase(unittest.TestCase):
@@ -116,31 +138,40 @@ class Tob3TestCase(unittest.TestCase):
         self.path = Path(self._tmp.name) / "x.dat"
 
     def test_full_and_part_filled_frames(self):
-        # 64-byte frames hold 6 records of 8 bytes;
-        # the last frame holds 2 (32 bytes unused)
-        per = _tob3(
-            self.path,
-            [
-                ("2026-01-01T00:00:00.1", 1, 0),
-                ("2026-01-01T00:00:00.7", 7, 0),
-                ("2026-01-01T00:00:01.3", 13, 32),
-            ],
-        )
+        # 64-byte frames hold 6 records of 8 bytes. The third frame holds two
+        # minor frames (2 records, then 1 after a skipped scan) and filler.
+        per = _tob3(self.path, MINOR_FRAMES)
         idx = ri.index_tob3_file(self.path)
         self.assertEqual(per, 6)
-        self.assertEqual(len(idx), 14)
-        self.assertEqual(idx.records.tolist(), list(range(1, 15)))
-        self.assertEqual(str(idx.last), "2026-01-01T00:00:01.400")
-        self.assertEqual(idx.gaps("100ms"), [])
+        self.assertEqual(len(idx), 15)
+        self.assertEqual(idx.records.tolist(), list(range(1, 16)))
+        self.assertEqual(str(idx.timestamps[13]), "2026-01-01T00:00:01.400")
+        self.assertEqual(str(idx.last), "2026-01-01T00:00:01.600")
+        (gap,) = idx.gaps("100ms")
+        self.assertEqual(str(gap.first_missing), "2026-01-01T00:00:01.500")
         self.assertEqual(idx.header["table"], "ts_data")
+
+    def test_decoder_agrees_with_the_index(self):
+        # infrastructure/read_cs_files reads the same frames, values aligned.
+        from infrastructure import read_cs_files as rcf
+
+        _tob3(self.path, MINOR_FRAMES)
+        idx = ri.index_tob3_file(self.path)
+        data, _ = rcf.read_cs_files(str(self.path))
+        self.assertEqual(list(data[1]), idx.records.tolist())
+        self.assertEqual(
+            [np.datetime64(str(t), "ms") for t in data[0]], idx.timestamps.tolist()
+        )
+        self.assertEqual(list(data[2]), [float(r) for r in data[1]])
+        self.assertEqual(list(data[3]), [-float(r) for r in data[1]])
 
     def test_junk_frame_is_dropped(self):
         _tob3(
             self.path,
             [
-                ("2026-01-01T00:00:00.1", 1, 0),
-                ("2026-01-01T00:00:00.7", 7, 0),
-                ("2045-01-01T00:00:00.0", 99, 0),
+                ("2026-01-01T00:00:00.1", 1),
+                ("2026-01-01T00:00:00.7", 7),
+                ("2045-01-01T00:00:00.0", 99),
             ],
         )
         idx = ri.index_tob3_file(self.path)
@@ -148,7 +179,7 @@ class Tob3TestCase(unittest.TestCase):
         self.assertEqual(len(idx), 12)
 
     def test_index_file_dispatches_on_format(self):
-        _tob3(self.path, [("2026-01-01T00:00:00.1", 1, 0)])
+        _tob3(self.path, [("2026-01-01T00:00:00.1", 1)])
         self.assertEqual(ri.index_file(self.path).format, "TOB3")
 
 
@@ -195,15 +226,15 @@ class RealFileAgreementTestCase(unittest.TestCase):
             )
         )
 
-    def test_tob3_holds_everything_the_decoder_reads(self):
-        # The decoder (read_cs_files via tob_codec) skips a file's final frame
-        # and undercounts part-filled frames, so the index is a superset.
+    def test_tob3_matches_the_decoder(self):
+        # A day whose first two frames hold minor frames (CR1000X).
         from infrastructure import tob_codec
 
-        files = sorted(STORE.glob("*/Flux/Fast/TOB3/*/TOB3_*_100ms_*.dat"))
-        if not files:
-            self.skipTest("no TOB3 archive")
-        f = files[len(files) // 2]
+        f = STORE / (
+            "HowardSprings/Flux/Fast/TOB3/2025_09/TOB3_HowardSprings_100ms_2025_09_06.dat"
+        )
+        if not f.exists():
+            self.skipTest("no TOB3 file")
         idx = ri.index_tob3_file(f)
         df, _ = tob_codec.read_tob(f)
         mine = set(
@@ -220,8 +251,8 @@ class RealFileAgreementTestCase(unittest.TestCase):
                 strict=True,
             )
         )
-        self.assertLessEqual(dec, mine)
-        self.assertLessEqual(len(mine) - len(dec), 100)
+        self.assertEqual(dec, mine)
+        self.assertEqual(len(df), 863_987)
 
 
 if __name__ == "__main__":
