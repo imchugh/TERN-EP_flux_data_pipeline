@@ -26,6 +26,8 @@ AliceSpringsMulga:
       tcp_port: 6785
       pakbus_addr: 1
     cosmoz:
+      model: CR300
+      serial: '5925'
       ip: 192.168.1.102
       tcp_port: 6785
       pakbus_addr: 1
@@ -35,6 +37,8 @@ AlpinePeatland:
     vpn_ip: 10.8.1.65
     subnet: 192.168.65.0/24
     web_port: 80
+    note: LoggerNet reaches this site through dynamic DNS (fallscreek.thruhere.net:6785), not this VPN address;
+      the VPN route doesn't answer - check which is current
   loggers:
     ec:
       pakbus_addr: 1
@@ -161,6 +165,8 @@ CowBay:
       tcp_port: 6785
       pakbus_addr: 100
     soil:
+      model: CR300
+      serial: '20383'
       ip: 192.168.51.101
       tcp_port: 6785
       pakbus_addr: 101
@@ -224,10 +230,14 @@ Fletcherview:
       tcp_port: 6785
       pakbus_addr: 100
     soil:
+      model: CR1000
+      serial: '30701'
       ip: 192.168.13.105
       tcp_port: 6785
       pakbus_addr: 105
     cosmoz:
+      model: CR300
+      serial: '15365'
       ip: 192.168.13.104
       tcp_port: 6785
       pakbus_addr: 1
@@ -348,6 +358,8 @@ Litchfield:
       tcp_port: 6784
       pakbus_addr: 1000
     cosmoz:
+      model: CR300
+      serial: '1080'
       ip: 192.168.7.102
       tcp_port: 6785
       pakbus_addr: 1002
@@ -436,6 +448,8 @@ RobsonCreek:
       tcp_port: 6785
       pakbus_addr: 100
     soil:
+      model: CR3000
+      serial: '4898'
       ip: 192.168.9.101
       tcp_port: 6785
       pakbus_addr: 101
@@ -519,14 +533,20 @@ Tumbarumba:
       tcp_port: 6785
       pakbus_addr: 1
     soil:
+      model: CR1000
+      serial: '39352'
       ip: 192.168.10.101
       tcp_port: 6785
       pakbus_addr: 1
     co2_profile:
+      model: CR1000X
+      serial: '37587'
       ip: 192.168.10.102
       tcp_port: 6785
       pakbus_addr: 1
     cosmoz:
+      model: CR1000
+      serial: '39349'
       ip: 192.168.10.130
       tcp_port: 6785
       pakbus_addr: 1
@@ -574,6 +594,8 @@ Whroo:
       tcp_port: 6785
       pakbus_addr: 1
     soil:
+      model: CR1000
+      serial: '47530'
       ip: 192.168.14.101
       tcp_port: 6785
       pakbus_addr: 1
@@ -596,6 +618,8 @@ WombatStateForest:
       note: 'TEMPORARY address (2026-12-02): stand-in cheap modem whose IP reservation isn''t working; the usual
         EC address is 192.168.12.100 - revert when the proper modem is back'
     soil:
+      model: CR1000
+      serial: '64359'
       ip: 192.168.12.130
       tcp_port: 6785
       pakbus_addr: 1
@@ -616,6 +640,8 @@ Yanco:
       tcp_port: 6785
       pakbus_addr: 1
     met:
+      model: CR1000
+      serial: '38764'
       ip: 192.168.58.101
       tcp_port: 6785
       pakbus_addr: 2
