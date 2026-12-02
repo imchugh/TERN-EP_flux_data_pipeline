@@ -324,6 +324,13 @@ Ridgefield:
     routable: true
     sim_supplier: JCU(8)
     sim_provider: Telstra
+  loggers:
+    ec:
+      model: CR1000X
+      serial: '41898'
+      ip: 192.168.57.101
+      note: 'non-conforming address: the EC logger is at .101, not the usual .100 (confirmed by the user 2026-12-02);
+        model and serial from its data files - its HTTP server is off'
 RobsonCreek:
   modem:
     vpn_ip: 10.8.1.9
