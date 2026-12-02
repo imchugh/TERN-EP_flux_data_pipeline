@@ -36,6 +36,11 @@ Boolcoomatta:
     vpn_ip: 10.8.1.68
     subnet: 192.168.68.0/24
     web_port: 80
+  loggers:
+    ec:
+      model: CR1000X
+      serial: '43691'
+      ip: 192.168.68.100
 Boyagin:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -123,6 +128,11 @@ CowBay:
     vpn_ip: 10.8.1.51
     subnet: 192.168.51.0/24
     web_port: 80
+  loggers:
+    ec:
+      model: CR1000X
+      serial: '11325'
+      ip: 192.168.51.100
 CumberlandPlain:
   modem:
     vpn_ip: 10.8.1.4
@@ -134,6 +144,11 @@ Dookie1:
     vpn_ip: 10.8.1.63
     subnet: 192.168.63.0/24
     web_port: 80
+  loggers:
+    ec:
+      model: CR1000X
+      serial: '33025'
+      ip: 192.168.63.100
 Dookie2:
   modem:
     type: Maxon Quadmax
@@ -142,6 +157,11 @@ Dookie2:
     web_port: 80
     sim_supplier: JCU
     sim_provider: Telstra
+  loggers:
+    ec:
+      model: CR1000X
+      serial: '54643'
+      ip: 192.168.66.100
 Dookie3:
   modem:
     vpn_ip: 10.8.1.67
@@ -156,6 +176,11 @@ Fletcherview:
     routable: true
     sim_supplier: JCU(12)
     sim_provider: Telstra
+  loggers:
+    ec:
+      model: CR3000
+      serial: '2819'
+      ip: 192.168.13.100
 Gingin:
   modem:
     type: Maxon Datamax MA100-1010
@@ -228,10 +253,10 @@ HowardSprings:
   loggers:
     ec:
       model: CR1000X
+      serial: '70475'
       mac: 00:d0:2c:07:13:4b
       ip: 192.168.54.100
       tcp_port: 6785
-      serial: '70475'
       note: serial from file headers (2025 program)
 Litchfield:
   modem:
@@ -266,15 +291,6 @@ Longreach:
     subnet: 192.168.8.0/24
     web_port: 80
     routable: false
-MoretonBaySouth:
-  modem:
-    type: Maxon Datamax Lora MA100-1020
-    vpn_ip: 10.8.1.60
-    subnet: 192.168.60.0/24
-    web_port: 80
-    routable: true
-    sim_supplier: JCU(14)
-    sim_provider: Telstra
 MyallValeA:
   modem:
     type: Sierra RV50X
@@ -282,6 +298,11 @@ MyallValeA:
     subnet: 192.168.61.0/24
     web_port: 9443
     routable: true
+  loggers:
+    ec:
+      model: CR6
+      serial: '18731'
+      ip: 192.168.61.100
 MyallValeB:
   modem:
     type: Sierra RV50X
@@ -289,6 +310,11 @@ MyallValeB:
     subnet: 192.168.62.0/24
     web_port: 9443
     routable: true
+  loggers:
+    ec:
+      model: CR6
+      serial: '19331'
+      ip: 192.168.62.100
 Ridgefield:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -306,6 +332,8 @@ RobsonCreek:
     routable: false
   loggers:
     ec:
+      model: CR1000X
+      serial: '49530'
       ip: 192.168.9.100
 SilverPlains:
   modem:
@@ -318,10 +346,10 @@ SilverPlains:
   loggers:
     ec:
       model: CR1000X
+      serial: '70465'
       ip: 192.168.53.100
       tcp_port: 6785
       pakbus_addr: 1
-      serial: '70465'
       note: per file headers (SP_October2025 program); an older CR6 12017 still heads the diagnostic file
 SnowGum:
   modem:
@@ -330,6 +358,11 @@ SnowGum:
     subnet: 192.168.55.0/24
     web_port: 9443
     routable: true
+  loggers:
+    ec:
+      model: CR6
+      serial: '21764'
+      ip: 192.168.55.100
 SturtPlains:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -339,6 +372,11 @@ SturtPlains:
     routable: true
     sim_supplier: JCU(5)
     sim_provider: Telstra
+  loggers:
+    ec:
+      model: CR6
+      serial: '17220'
+      ip: 192.168.56.100
 TiTreeEast:
   modem:
     type: Maxon Datamax
@@ -350,11 +388,11 @@ TiTreeEast:
   loggers:
     ec:
       model: CR1000X
+      serial: '70467'
       mac: 00:d0:2c:07:13:3f
       ip: 192.168.52.100
       tcp_port: 6785
       pakbus_addr: 1
-      serial: '70467'
       note: serial 70467 confirmed by the user 2026-12-02; older files carry 70463 (the previous logger)
 Tumbarumba:
   modem:
@@ -365,17 +403,21 @@ Tumbarumba:
     routable: true
     sim_supplier: JCU
     sim_provider: Telstra
-Warra:
-  modem:
-    vpn_ip: 10.8.1.11
-    subnet: 192.168.11.0/24
-    web_port: 80
-    routable: false
+  loggers:
+    ec:
+      model: CR6
+      serial: '18053'
+      ip: 192.168.10.100
 Wedgetail:
   modem:
     vpn_ip: 10.8.1.64
     subnet: 192.168.64.0/24
     web_port: 80
+  loggers:
+    ec:
+      model: CR1000X
+      serial: '15027'
+      ip: 192.168.64.100
 Wellington:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -420,3 +462,8 @@ Yanco:
     routable: true
     sim_supplier: JCU(13)
     sim_provider: Telstra
+  loggers:
+    ec:
+      model: CR1000
+      serial: '38762'
+      ip: 192.168.58.100
