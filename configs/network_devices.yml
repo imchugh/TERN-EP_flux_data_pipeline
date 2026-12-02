@@ -25,12 +25,19 @@ AliceSpringsMulga:
       ip: 192.168.1.100
       tcp_port: 6785
       pakbus_addr: 1
+    cosmoz:
+      ip: 192.168.1.102
+      tcp_port: 6785
+      pakbus_addr: 1
 AlpinePeatland:
   modem:
     type: Maxon Quadmax
     vpn_ip: 10.8.1.65
     subnet: 192.168.65.0/24
     web_port: 80
+  loggers:
+    ec:
+      pakbus_addr: 1
 Boolcoomatta:
   modem:
     vpn_ip: 10.8.1.68
@@ -41,6 +48,8 @@ Boolcoomatta:
       model: CR1000X
       serial: '43691'
       ip: 192.168.68.100
+      tcp_port: 6785
+      pakbus_addr: 1
 Boyagin:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -58,6 +67,8 @@ Boyagin:
       ip: 192.168.2.100
       tcp_port: 6785
       pakbus_addr: 11
+      note: 192.168.2.100:6785 is a shared connection point (also soil_n, soil_s); this logger is told apart by
+        its PakBus address (PakBus routing)
     ec_under:
       model: CR3000
       serial: '11212'
@@ -95,6 +106,18 @@ Boyagin:
       tcp_port: 6788
       pakbus_addr: 88
       note: no data from this serial on this VM; retired or not collected?
+    soil_n:
+      ip: 192.168.2.100
+      tcp_port: 6785
+      pakbus_addr: 5
+      note: 192.168.2.100:6785 is a shared connection point (also ec, soil_s); this logger is told apart by its
+        PakBus address (PakBus routing)
+    soil_s:
+      ip: 192.168.2.100
+      tcp_port: 6785
+      pakbus_addr: 6
+      note: 192.168.2.100:6785 is a shared connection point (also ec, soil_n); this logger is told apart by its
+        PakBus address (PakBus routing)
 Calperum:
   modem:
     type: Sierra RV50X
@@ -125,14 +148,22 @@ Calperum:
       - slow_soil2
 CowBay:
   modem:
+    type: Teltonika RUT955
     vpn_ip: 10.8.1.51
     subnet: 192.168.51.0/24
     web_port: 80
+    note: 'PROVISIONAL type (user, 2026-12-02): a Teltonika at 192.168.51.1, most likely an RUT955 - confirm'
   loggers:
     ec:
       model: CR1000X
       serial: '11325'
       ip: 192.168.51.100
+      tcp_port: 6785
+      pakbus_addr: 100
+    soil:
+      ip: 192.168.51.101
+      tcp_port: 6785
+      pakbus_addr: 101
 CumberlandPlain:
   modem:
     vpn_ip: 10.8.1.4
@@ -149,6 +180,8 @@ Dookie1:
       model: CR1000X
       serial: '33025'
       ip: 192.168.63.100
+      tcp_port: 6785
+      pakbus_addr: 1
 Dookie2:
   modem:
     type: Maxon Quadmax
@@ -162,11 +195,18 @@ Dookie2:
       model: CR1000X
       serial: '54643'
       ip: 192.168.66.100
+      tcp_port: 6785
+      pakbus_addr: 1
 Dookie3:
   modem:
     vpn_ip: 10.8.1.67
     subnet: 192.168.67.0/24
     web_port: 80
+  loggers:
+    ec:
+      ip: 192.168.67.100
+      tcp_port: 6785
+      pakbus_addr: 1
 Fletcherview:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -181,6 +221,20 @@ Fletcherview:
       model: CR3000
       serial: '2819'
       ip: 192.168.13.100
+      tcp_port: 6785
+      pakbus_addr: 100
+    soil:
+      ip: 192.168.13.105
+      tcp_port: 6785
+      pakbus_addr: 105
+    cosmoz:
+      ip: 192.168.13.104
+      tcp_port: 6785
+      pakbus_addr: 1
+    soilvue:
+      ip: 192.168.13.103
+      tcp_port: 6785
+      pakbus_addr: 302
 Gingin:
   modem:
     type: Maxon Datamax MA100-1010
@@ -212,6 +266,10 @@ Gingin:
       ip: 192.168.5.101
       tcp_port: 26785
       pakbus_addr: 2
+    ec_under:
+      ip: 192.168.5.100
+      tcp_port: 36785
+      pakbus_addr: 3
 GreatWesternWoodlands:
   modem:
     type: Maxon Datamax MA100-1010
@@ -257,6 +315,7 @@ HowardSprings:
       mac: 00:d0:2c:07:13:4b
       ip: 192.168.54.100
       tcp_port: 6785
+      pakbus_addr: 1
       note: serial from file headers (2025 program)
 Litchfield:
   modem:
@@ -278,6 +337,9 @@ Litchfield:
     rad:
       model: CR3000
       serial: '8905'
+      ip: 192.168.7.103
+      tcp_port: 6788
+      pakbus_addr: 1030
     soil:
       model: CR6
       serial: '19315'
@@ -285,6 +347,10 @@ Litchfield:
       ip: 192.168.7.100
       tcp_port: 6784
       pakbus_addr: 1000
+    cosmoz:
+      ip: 192.168.7.102
+      tcp_port: 6785
+      pakbus_addr: 1002
 Longreach:
   modem:
     vpn_ip: 10.8.1.8
@@ -303,6 +369,8 @@ MyallValeA:
       model: CR6
       serial: '18731'
       ip: 192.168.61.100
+      tcp_port: 6785
+      pakbus_addr: 1
 MyallValeB:
   modem:
     type: Sierra RV50X
@@ -315,6 +383,8 @@ MyallValeB:
       model: CR6
       serial: '19331'
       ip: 192.168.62.100
+      tcp_port: 6785
+      pakbus_addr: 2
 Ridgefield:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -328,9 +398,30 @@ Ridgefield:
     ec:
       model: CR1000X
       serial: '41898'
+      ip: 192.168.57.102
+      tcp_port: 6785
+      pakbus_addr: 1
+      note: 'non-conforming address: the EC logger is at .102 (it answers there as CR1000X 41898, and LoggerNet
+        collects from it there); .101 is the soil loggers'' connection point. The logger''s station name is set
+        to ''Boyagin'' - fix on the logger'
+    soil1:
       ip: 192.168.57.101
-      note: 'non-conforming address: the EC logger is at .101, not the usual .100 (confirmed by the user 2026-12-02);
-        model and serial from its data files - its HTTP server is off'
+      tcp_port: 6785
+      pakbus_addr: 11
+      note: 192.168.57.101:6785 is a shared connection point (also ec, soil2, soil3); this logger is told apart
+        by its PakBus address (PakBus routing)
+    soil2:
+      ip: 192.168.57.101
+      tcp_port: 6785
+      pakbus_addr: 12
+      note: 192.168.57.101:6785 is a shared connection point (also ec, soil1, soil3); this logger is told apart
+        by its PakBus address (PakBus routing)
+    soil3:
+      ip: 192.168.57.101
+      tcp_port: 6785
+      pakbus_addr: 13
+      note: 192.168.57.101:6785 is a shared connection point (also ec, soil1, soil2); this logger is told apart
+        by its PakBus address (PakBus routing)
 RobsonCreek:
   modem:
     vpn_ip: 10.8.1.9
@@ -342,6 +433,12 @@ RobsonCreek:
       model: CR1000X
       serial: '49530'
       ip: 192.168.9.100
+      tcp_port: 6785
+      pakbus_addr: 100
+    soil:
+      ip: 192.168.9.101
+      tcp_port: 6785
+      pakbus_addr: 101
 SilverPlains:
   modem:
     type: Sierra RV50X
@@ -356,7 +453,7 @@ SilverPlains:
       serial: '70465'
       ip: 192.168.53.100
       tcp_port: 6785
-      pakbus_addr: 1
+      pakbus_addr: 10
       note: per file headers (SP_October2025 program); an older CR6 12017 still heads the diagnostic file
 SnowGum:
   modem:
@@ -370,6 +467,8 @@ SnowGum:
       model: CR6
       serial: '21764'
       ip: 192.168.55.100
+      tcp_port: 6785
+      pakbus_addr: 10
 SturtPlains:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -384,6 +483,8 @@ SturtPlains:
       model: CR6
       serial: '17220'
       ip: 192.168.56.100
+      tcp_port: 6785
+      pakbus_addr: 1
 TiTreeEast:
   modem:
     type: Maxon Datamax
@@ -415,6 +516,20 @@ Tumbarumba:
       model: CR6
       serial: '18053'
       ip: 192.168.10.100
+      tcp_port: 6785
+      pakbus_addr: 1
+    soil:
+      ip: 192.168.10.101
+      tcp_port: 6785
+      pakbus_addr: 1
+    co2_profile:
+      ip: 192.168.10.102
+      tcp_port: 6785
+      pakbus_addr: 1
+    cosmoz:
+      ip: 192.168.10.130
+      tcp_port: 6785
+      pakbus_addr: 1
 Wedgetail:
   modem:
     vpn_ip: 10.8.1.64
@@ -425,6 +540,8 @@ Wedgetail:
       model: CR1000X
       serial: '15027'
       ip: 192.168.64.100
+      tcp_port: 6785
+      pakbus_addr: 999
 Wellington:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -451,6 +568,15 @@ Whroo:
     routable: true
     sim_supplier: JCU(4)
     sim_provider: Telstra
+  loggers:
+    ec:
+      ip: 192.168.14.100
+      tcp_port: 6785
+      pakbus_addr: 1
+    soil:
+      ip: 192.168.14.101
+      tcp_port: 6785
+      pakbus_addr: 1
 WombatStateForest:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -465,8 +591,14 @@ WombatStateForest:
       model: CR6
       serial: '13567'
       ip: 192.168.12.161
+      tcp_port: 6785
+      pakbus_addr: 1
       note: 'TEMPORARY address (2026-12-02): stand-in cheap modem whose IP reservation isn''t working; the usual
         EC address is 192.168.12.100 - revert when the proper modem is back'
+    soil:
+      ip: 192.168.12.130
+      tcp_port: 6785
+      pakbus_addr: 1
 Yanco:
   modem:
     type: Maxon Datamax Lora MA100-1020
@@ -481,3 +613,9 @@ Yanco:
       model: CR1000
       serial: '38762'
       ip: 192.168.58.100
+      tcp_port: 6785
+      pakbus_addr: 1
+    met:
+      ip: 192.168.58.101
+      tcp_port: 6785
+      pakbus_addr: 2
