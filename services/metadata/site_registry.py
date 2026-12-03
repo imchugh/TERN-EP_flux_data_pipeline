@@ -15,6 +15,7 @@ from pathlib import Path
 from fluxcore import SiteContext, SiteMetadata, SiteRuntimeConfig
 
 from infrastructure import config_loader, paths
+from infrastructure.site_aliases import SITE_ALIASES  # noqa: F401 (re-exported)
 from services.metadata.runtime_config_loader import load_runtime_config
 
 
@@ -34,10 +35,6 @@ LEGACY_SITE_CONFIG_DIR = paths.get_local_stream_path(
     resource="configs", stream="site_config_files_legacy"
 )
 
-# Temporary alias map: config-file/directory name → metadata key.
-# WombatStateForest keeps its legacy directory name until the directory is
-# renamed; remove this entry once that migration is done.
-SITE_ALIASES = {"WombatStateForest": "WombatForest"}
 
 
 class SiteRegistry:

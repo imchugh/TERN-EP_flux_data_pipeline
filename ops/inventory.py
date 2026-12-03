@@ -80,6 +80,11 @@ class DatasetEntry(BaseModel):
     start: dt.date | None = None
     end: dt.date | None = None
     files: list[str] = []  # file stems (as the L1 config's `file:` names them)
+    # The tables the sync audit checks: regular tables still being collected.
+    # Tables written only on change (Status, Notes, Const, Param, tip timers)
+    # and 1-minute or faster tables are left out: the logger API gives the
+    # same information. Datasets of dated files (pattern) are audited whole.
+    audit: list[str] = []
     pattern: str | None = None  # glob for datasets of many dated files
     cadence: str | None = None  # expected record or file interval, e.g. 30min
     max_lag: str | None = None  # acceptable delay before the audit flags it
@@ -93,6 +98,9 @@ class DatasetEntry(BaseModel):
     def _check(self) -> "DatasetEntry":
         if self.start and self.end and self.end < self.start:
             raise ValueError(f"end {self.end} is before start {self.start}")
+        unknown = [t for t in self.audit if t not in self.files]
+        if unknown:
+            raise ValueError(f"audit names tables not in files: {unknown}")
         if (self.route == Route.OPERATOR_UPLOAD) != (self.canonical == "remote"):
             raise ValueError(
                 "an operator-uploaded dataset's original is the remote copy, "

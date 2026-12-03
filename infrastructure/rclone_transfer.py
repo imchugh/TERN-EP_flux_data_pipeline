@@ -109,6 +109,62 @@ def stat_remote(remote_path: str, timeout: int = 60) -> dict:
     return json.loads(result.stdout)
 
 
+def list_remote(
+    remote_path: str, recursive: bool = False, timeout: int = 120
+) -> list[dict]:
+    """Return rclone's `lsjson` entries for a remote directory (files only).
+
+    Each entry has ``Path`` (relative to ``remote_path``), ``Name``, ``Size``
+    and ``ModTime``. Raises FileNotFoundError if the directory does not exist.
+    """
+    cmd = [APP_PATH, "lsjson", "--files-only", remote_path]
+    if recursive:
+        cmd.insert(2, "--recursive")
+    try:
+        result = _run_subprocess(cmd, timeout=timeout, log_stdout=False)
+    except RcloneError as exc:
+        if exc.returncode in (3, 4):
+            raise FileNotFoundError(
+                f"Remote path does not exist: {remote_path}"
+            ) from exc
+        raise
+    return json.loads(result.stdout)
+
+
+def list_remote_dirs(remote_path: str, timeout: int = 120) -> list[str]:
+    """Names of a remote directory's sub-directories (not recursive)."""
+    cmd = [APP_PATH, "lsjson", "--dirs-only", remote_path]
+    result = _run_subprocess(cmd, timeout=timeout, log_stdout=False)
+    return [e["Name"] for e in json.loads(result.stdout)]
+
+
+def cat_remote(
+    remote_path: str,
+    head: int | None = None,
+    tail: int | None = None,
+    timeout: int = 120,
+) -> bytes:
+    """Return a remote file's bytes: all of it, or its first/last N bytes.
+
+    Raises FileNotFoundError if the file does not exist.
+    """
+    cmd = [APP_PATH, "cat", remote_path]
+    if head is not None:
+        cmd += ["--head", str(head)]
+    if tail is not None:
+        cmd += ["--tail", str(tail)]
+    try:
+        result = spc.run(cmd, capture_output=True, timeout=timeout)
+    except spc.TimeoutExpired as exc:
+        raise RcloneError(-1, cmd, stderr=f"timed out after {timeout} s") from exc
+    if result.returncode:
+        stderr = result.stderr.decode(errors="replace")
+        if result.returncode in (3, 4) or "not found" in stderr:
+            raise FileNotFoundError(f"Remote file does not exist: {remote_path}")
+        raise RcloneError(result.returncode, cmd, stderr=stderr)
+    return result.stdout
+
+
 def check_remote_available(remote_path: str, timeout: int = 60) -> None:
     """Confirm a remote path is listable via `rclone lsd`; raises on failure."""
     cmd = [APP_PATH, "lsd", remote_path]
@@ -180,12 +236,16 @@ def _build_copy_args(
     return args
 
 
-def _run_subprocess(cmd: list[str], timeout: int) -> spc.CompletedProcess:
+def _run_subprocess(
+    cmd: list[str], timeout: int, log_stdout: bool = True
+) -> spc.CompletedProcess:
     """Centralized subprocess runner with JSON logging.
 
     Args:
         cmd: command to run (list of strings or Paths)
         timeout: timeout in seconds
+        log_stdout: log the command's output (off for listings, which can be
+            large)
     """
     cmd_str = " ".join(map(str, cmd))  # Ensure Paths are strings
 
@@ -201,7 +261,7 @@ def _run_subprocess(cmd: list[str], timeout: int) -> spc.CompletedProcess:
             "subprocess_succeeded",
             extra={
                 "cmd": cmd_str,
-                "stdout": result.stdout.strip(),
+                "stdout": result.stdout.strip() if log_stdout else "(not logged)",
                 "stderr": result.stderr.strip(),
                 "returncode": result.returncode,
             },

@@ -18,6 +18,9 @@ AliceSpringsMulga:
     - AliceSpringsMulga_soil_VWC_Param_off_interval
     - AliceSpringsMulga_soil_soil_microsites
     - AliceSpringsMulga_soil_soil_microsites_1min
+    audit:
+    - AliceSpringsMulga_EC_TERNflux
+    - AliceSpringsMulga_soil_soil_microsites
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -39,6 +42,9 @@ AliceSpringsMulga:
     - AliceSpringsMulga_cosmoz_CRNS
     - AliceSpringsMulga_cosmoz_CRNS_old
     - AliceSpringsMulga_cosmoz_Met_30min
+    audit:
+    - AliceSpringsMulga_cosmoz_CRNS
+    - AliceSpringsMulga_cosmoz_Met_30min
     cadence: 1h
     max_lag: 2h
   tls:
@@ -59,6 +65,9 @@ AlpinePeatland:
     - AlpinePeatland_EC_RMY
     - AlpinePeatland_EC_Status
     - AlpinePeatland_EC_flux
+    audit:
+    - AlpinePeatland_EC_RMY
+    - AlpinePeatland_EC_flux
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -70,6 +79,8 @@ Boolcoomatta:
     end: null
     files:
     - Boolcoomatta_EC_Status
+    - Boolcoomatta_EC_TERNflux
+    audit:
     - Boolcoomatta_EC_TERNflux
     cadence: 30min
     max_lag: 2h
@@ -94,6 +105,16 @@ Boyagin:
     - Boyagin_soil_S_Twr_gnd_Ts
     - Boyagin_soil_S_Twr_gnd_soilEC
     - Boyagin_tip_timer
+    audit:
+    - Boyagin_EC_slow_all
+    - Boyagin_soil_N_Twr_gnd
+    - Boyagin_soil_N_Twr_gnd_Sws
+    - Boyagin_soil_N_Twr_gnd_Ts
+    - Boyagin_soil_N_Twr_gnd_soilEC
+    - Boyagin_soil_S_Twr_gnd
+    - Boyagin_soil_S_Twr_gnd_Sws
+    - Boyagin_soil_S_Twr_gnd_Ts
+    - Boyagin_soil_S_Twr_gnd_soilEC
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -103,6 +124,9 @@ Boyagin:
     start: 2022-03-11
     end: null
     files:
+    - Boyagin_ECunder_diagnostic
+    - Boyagin_ECunder_flux
+    audit:
     - Boyagin_ECunder_diagnostic
     - Boyagin_ECunder_flux
     cadence: 30min
@@ -124,6 +148,8 @@ Boyagin:
     files:
     - Boyagin_CO2_prof_IRGA_avg
     - Boyagin_CO2_prof_IRGA_avg_new
+    audit:
+    - Boyagin_CO2_prof_IRGA_avg
     cadence: null
     max_lag: 2h
 Calperum:
@@ -141,6 +167,9 @@ Calperum:
     - Calperum_EC_slow_met
     - Calperum_EC_slow_rad
     - Calperum_EC_slow_soil
+    - Calperum_soil_slow_soil2
+    audit:
+    - Calperum_EC_TERNflux
     - Calperum_soil_slow_soil2
     cadence: 30min
     max_lag: 2h
@@ -175,6 +204,9 @@ CowBay:
     - CowBay_EC_slow_all
     - CowBay_WS_f30min
     - CowBay_soil_T30min_all
+    audit:
+    - CowBay_EC_T30min_all
+    - CowBay_soil_T30min_all
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -207,6 +239,8 @@ CumberlandPlain:
     - CumberlandPlain_EP_MASTER
     - FACELawn_FACE_Rain
     - ROS_WS_Table15min
+    audit:
+    - AIU-2095_EP-Summary
     cadence: 30min
     max_lag: 2d
     logger: ec
@@ -217,6 +251,7 @@ CumberlandPlain:
     end: 2026-09-02
     files:
     - CUP_AUTO_co2profile
+    audit: []
     cadence: null
     max_lag: 2d
   tls:
@@ -237,6 +272,9 @@ Dookie1:
     - Dookie1_EC_Status
     - Dookie1_EC_TERNflux
     - Dookie1_EC_diagnostic
+    audit:
+    - Dookie1_EC_TERNflux
+    - Dookie1_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -250,6 +288,9 @@ Dookie2:
     - Dookie2_EC_Status
     - Dookie2_EC_TERNflux
     - Dookie2_EC_diagnostic
+    audit:
+    - Dookie2_EC_TERNflux
+    - Dookie2_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -261,6 +302,9 @@ Dookie3:
     end: null
     files:
     - Dookie3_EC_Status
+    - Dookie3_EC_TERNflux
+    - Dookie3_EC_diagnostic
+    audit:
     - Dookie3_EC_TERNflux
     - Dookie3_EC_diagnostic
     cadence: 30min
@@ -280,6 +324,9 @@ Fletcherview:
     - Fletcherview_cosmoz_CRNS
     - Fletcherview_soil_fast_soil
     - Fletcherview_soil_slow_soil
+    audit:
+    - Fletcherview_EC_slow_core
+    - Fletcherview_soil_slow_soil
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -289,6 +336,8 @@ Fletcherview:
     start: 2023-04-24
     end: null
     files:
+    - Fletcherview_cosmoz_CRNS
+    audit:
     - Fletcherview_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
@@ -319,6 +368,12 @@ Gingin:
     - Gingin_ancillary_ancillary_data
     - Gingin_soil_Soil_Min30
     - Gingin_soil_Soil_Min5
+    audit:
+    - Gingin_EC_TERNflux
+    - Gingin_ancillary_NPMHourly
+    - Gingin_ancillary_ancillary_data
+    - Gingin_soil_Soil_Min30
+    - Gingin_soil_Soil_Min5
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -332,6 +387,7 @@ Gingin:
     - Gingin_ECunder_slow_flux
     - Gingin_ECunder_slow_met
     - Gingin_ECunder_slow_rad
+    audit: []
     cadence: 30min
     max_lag: 2h
   flux_fast:
@@ -353,6 +409,8 @@ GreatWesternWoodlands:
     files:
     - GreatWesternWoodlands_EC_Status
     - GreatWesternWoodlands_EC_flux
+    audit:
+    - GreatWesternWoodlands_EC_flux
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -372,6 +430,8 @@ GreatWesternWoodlands:
     end: null
     files:
     - GreatWesternWoodlands_cosmoz_CRNS
+    audit:
+    - GreatWesternWoodlands_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
 HowardSprings:
@@ -388,6 +448,9 @@ HowardSprings:
     - HowardSprings_EC_diagnostic
     - HowardSprings_EC_flux
     - HowardSprings_EC_tip_timer
+    audit:
+    - HowardSprings_EC_TERNflux
+    - HowardSprings_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -417,6 +480,11 @@ Litchfield:
     - Litchfield_rad_Rad30m
     - Litchfield_soil_Soil
     - Litchfield_soil_temp_RH
+    audit:
+    - Litchfield_EC_flux
+    - Litchfield_rad_Rad30m
+    - Litchfield_soil_Soil
+    - Litchfield_soil_temp_RH
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -430,14 +498,16 @@ Litchfield:
     max_lag: 2d
     logger: ec
     retention: local_window
-    note: Collection set up 2026-12-02 (card files 16125.ts_data_<n>.dat; the card holds ~14 months, 27 Sep 2025
-      onwards at setup). Before that only one day (2024-03-20) is held.
+    note: Collection set up 2026-12-02 (card files 16125.ts_data_<n>.dat; the card holds ~14 months, 27
+      Sep 2025 onwards at setup). Before that only one day (2024-03-20) is held.
   cosmoz:
     route: loggernet_pull
     canonical: local
     start: 2024-12-18
     end: null
     files:
+    - Litchfield_cosmoz_CRNS
+    audit:
     - Litchfield_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
@@ -462,6 +532,10 @@ MyallValeA:
     - MyallValeA_EC_Flux_Notes
     - MyallValeA_EC_Status
     - MyallValeA_EC_System_Operatn_Notes
+    audit:
+    - MyallValeA_EC_Diagnostic
+    - MyallValeA_EC_Flux_AmeriFluxFormat
+    - MyallValeA_EC_Flux_CSFormat
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -473,14 +547,16 @@ MyallValeA:
     pattern: TOB3/%Y_%m/TOB3_MyallValeA_50ms_%Y_%m_%d.dat
     cadence: daily
     retention: forever
-    note: 'Not collected: card files handed over once (to 2025-07-24), 20 Hz CR6 Time_Series. Renamed by data day
-      and archived on UQRDM only (Fast/TOB3, rename_manifest.csv), local copy deleted 2026-12-01.'
+    note: 'Not collected: card files handed over once (to 2025-07-24), 20 Hz CR6 Time_Series. Renamed
+      by data day and archived on UQRDM only (Fast/TOB3, rename_manifest.csv), local copy deleted 2026-12-01.'
   cosmoz:
     route: loggernet_pull
     canonical: local
     start: 2024-11-21
     end: null
     files:
+    - MyallValeA_cosmoz_CRNS
+    audit:
     - MyallValeA_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
@@ -499,6 +575,10 @@ MyallValeB:
     - MyallValeB_EC_Flux_Notes
     - MyallValeB_EC_Status
     - MyallValeB_EC_System_Operatn_Notes
+    audit:
+    - MyallValeB_EC_Diagnostic
+    - MyallValeB_EC_Flux_AmeriFluxFormat
+    - MyallValeB_EC_Flux_CSFormat
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -510,14 +590,16 @@ MyallValeB:
     pattern: TOB3/%Y_%m/TOB3_MyallValeB_50ms_%Y_%m_%d.dat
     cadence: daily
     retention: forever
-    note: 'Not collected: card files handed over once (to 2025-07-24), 20 Hz CR6 Time_Series. Renamed by data day
-      and archived on UQRDM only (Fast/TOB3, rename_manifest.csv), local copy deleted 2026-12-01.'
+    note: 'Not collected: card files handed over once (to 2025-07-24), 20 Hz CR6 Time_Series. Renamed
+      by data day and archived on UQRDM only (Fast/TOB3, rename_manifest.csv), local copy deleted 2026-12-01.'
   cosmoz:
     route: loggernet_pull
     canonical: local
     start: 2025-10-01
     end: null
     files:
+    - MyallValeB_cosmoz_CRNS
+    audit:
     - MyallValeB_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
@@ -529,6 +611,11 @@ Ridgefield:
     end: null
     files:
     - Ridgefield_EC_Status
+    - Ridgefield_EC_slow_all
+    - Ridgefield_soil1_Table1
+    - Ridgefield_soil2_Table1
+    - Ridgefield_soil2_Table2
+    audit:
     - Ridgefield_EC_slow_all
     - Ridgefield_soil1_Table1
     - Ridgefield_soil2_Table1
@@ -547,6 +634,9 @@ RobsonCreek:
     - RobsonCreek_EC_T30min_all
     - RobsonCreek_soil_T30min_all
     - Robson_CR3000_Flux_f30min
+    audit:
+    - RobsonCreek_EC_T30min_all
+    - RobsonCreek_soil_T30min_all
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -571,6 +661,10 @@ SilverPlains:
     - SilverPlains_EC_Status
     - SilverPlains_EC_System_Operatn_Notes
     - SilverPlains_EC_diagnostic
+    audit:
+    - SilverPlains_EC_Flux_AmeriFluxFormat
+    - SilverPlains_EC_Flux_CSFormat
+    - SilverPlains_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -589,6 +683,10 @@ SnowGum:
     - SnowGum_EC_Flux_Notes
     - SnowGum_EC_Status
     - SnowGum_EC_System_Operatn_Notes
+    audit:
+    - SnowGum_EC_Diagnostic
+    - SnowGum_EC_Flux_AmeriFluxFormat
+    - SnowGum_EC_Flux_CSFormat
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -603,6 +701,9 @@ SturtPlains:
     - SturtPlains_EC_Flux
     - SturtPlains_EC_Status
     - SturtPlains_EC_tip_timer
+    audit:
+    - SturtPlains_EC_EnrgyBal
+    - SturtPlains_EC_Flux
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -617,6 +718,9 @@ TiTreeEast:
     - TiTreeEast_EC_TERNflux
     - TiTreeEast_EC_diagnostic
     - TiTreeEast_EC_slow_core
+    audit:
+    - TiTreeEast_EC_TERNflux
+    - TiTreeEast_EC_diagnostic
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -647,6 +751,11 @@ Tumbarumba:
     - Tumbarumba_EC_diagnostic
     - Tumbarumba_soil_soilHFandT
     - Tumbarumba_soil_soilMoisture
+    audit:
+    - Tumbarumba_EC_TERNflux
+    - Tumbarumba_EC_diagnostic
+    - Tumbarumba_soil_soilHFandT
+    - Tumbarumba_soil_soilMoisture
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -659,6 +768,7 @@ Tumbarumba:
     - Tumbarumba_CO2Profile_IntAvg
     - Tumbarumba_CO2Profile_RawData
     - Tumbarumba_CO2Profile_SiteAvg
+    audit: []
     cadence: null
     max_lag: 2h
   cosmoz:
@@ -667,6 +777,8 @@ Tumbarumba:
     start: 2025-06-03
     end: null
     files:
+    - Tumbarumba_cosmoz_CRNS
+    audit:
     - Tumbarumba_cosmoz_CRNS
     cadence: 1h
     max_lag: 2h
@@ -693,6 +805,10 @@ Wedgetail:
     - Wedgetail_EC_Flux_Notes
     - Wedgetail_EC_Status
     - Wedgetail_EC_System_Operatn_Notes
+    audit:
+    - Wedgetail_EC_Diagnostic
+    - Wedgetail_EC_Flux_AmeriFluxFormat
+    - Wedgetail_EC_Flux_CSFormat
     cadence: 30min
     max_lag: 2h
     logger: ec
@@ -704,6 +820,8 @@ Wellington:
     end: null
     files:
     - Wellington_EC_Status
+    - Wellington_EC_slow_core
+    audit:
     - Wellington_EC_slow_core
     cadence: 30min
     max_lag: 2h
@@ -722,6 +840,9 @@ Whroo:
     - Whroo_EC_slow_flux
     - Whroo_EC_slow_met
     - Whroo_EC_slow_rad
+    - Whroo_soil_Table1
+    audit:
+    - Whroo_EC_TERNflux
     - Whroo_soil_Table1
     cadence: 30min
     max_lag: 2h
@@ -749,6 +870,10 @@ WombatStateForest:
     files:
     - WombatStateForest_EC_CPIStatus
     - WombatStateForest_EC_Status
+    - WombatStateForest_EC_TERNflux
+    - WombatStateForest_EC_diagnostic
+    - WombatStateForest_soil_Soil
+    audit:
     - WombatStateForest_EC_TERNflux
     - WombatStateForest_EC_diagnostic
     - WombatStateForest_soil_Soil
@@ -781,6 +906,14 @@ Yanco:
     - Yanco_EC_Calculate
     - Yanco_EC_Monitoring
     - Yanco_EC_Status
+    - Yanco_EC_flux
+    - Yanco_Met_AWS_SMTMS_1
+    - Yanco_Met_AWS_SMTMS_2
+    - Yanco_Met_AWS_SMTMS_3
+    - Yanco_Met_AWS_SMTMS_4
+    audit:
+    - Yanco_EC_Calculate
+    - Yanco_EC_Monitoring
     - Yanco_EC_flux
     - Yanco_Met_AWS_SMTMS_1
     - Yanco_Met_AWS_SMTMS_2

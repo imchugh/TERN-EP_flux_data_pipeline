@@ -23,3 +23,22 @@ def construct_legacy_status_geojson() -> dict:
     from tasks.tasks import mngr
 
     return build(site_list=mngr.get_site_list())
+
+
+@register
+def audit_freshness() -> None:
+    """Freshness audit: newest record on each logger, on this VM and on UQRDM.
+
+    Writes the state file (network state folder: freshness.json, plus a dated
+    copy in freshness_history/) and the report
+    (/mnt/Network/Documents/freshness_report.md). Information only.
+    """
+    from pathlib import Path
+
+    from ops import freshness
+
+    results = freshness.run_audit()
+    freshness.write_state(results, keep_history=True)
+    Path("/mnt/Network/Documents", freshness.REPORT_FILE).write_text(
+        freshness.render_report(results)
+    )
