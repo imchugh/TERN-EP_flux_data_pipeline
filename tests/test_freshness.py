@@ -180,6 +180,24 @@ class LoggerIdentityTestCase(unittest.TestCase):
         self.assertEqual(out["diag"].error, "logger timed out")
 
 
+class CsvTestCase(unittest.TestCase):
+    def test_one_row_per_table_with_numeric_lags(self):
+        import csv
+        import io
+
+        entry = DatasetEntry(route="loggernet_pull", max_lag="2h")
+        r = Result("Site", "flux_slow", "Site_EC_flux", "2h")
+        r.local = Copy(newest="2026-12-03 06:00")
+        r.logger = Copy(error="logger timed out")
+        r = freshness._judge(r, entry, pd.Timestamp("2026-12-03 12:00"))
+        rows = list(csv.DictReader(io.StringIO(freshness.render_csv([r]))))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["local_age_status"], LATE)
+        self.assertEqual(float(rows[0]["local_age_lag_h"]), 6.0)
+        self.assertEqual(rows[0]["logger_to_local_reason"], "logger timed out")
+        self.assertEqual(rows[0]["local_to_uqrdm_status"], "")
+
+
 class StateFileTestCase(unittest.TestCase):
     def test_state_and_dated_history(self):
         import json

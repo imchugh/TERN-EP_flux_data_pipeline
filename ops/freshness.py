@@ -20,8 +20,10 @@ Run ``python -m ops.freshness`` for a report; ``--json`` writes the state file.
 """
 
 import argparse
+import csv
 import datetime as dt
 import fnmatch
+import io
 import json
 import logging
 import re
@@ -71,6 +73,7 @@ DAY = pd.Timedelta("1D")
 
 STATE_FILE = "freshness.json"
 REPORT_FILE = "freshness_report.md"
+CSV_FILE = "freshness_report.csv"
 HISTORY_DIR = "freshness_history"
 
 OK, LATE, UNKNOWN = "ok", "late", "unknown"
@@ -99,6 +102,7 @@ class Result:
     remote: Copy | None = None
     status: dict[str, str] = field(default_factory=dict)
     lag: dict[str, str] = field(default_factory=dict)
+    lag_hours: dict[str, float] = field(default_factory=dict)
 
     @property
     def worst(self) -> str:
@@ -392,6 +396,7 @@ def _judge(result: Result, entry: DatasetEntry, now: pd.Timestamp) -> Result:
             result.status[hop] = UNKNOWN
             return
         result.lag[hop] = _fmt_lag(gap)
+        result.lag_hours[hop] = round(gap.total_seconds() / 3600, 2)
         result.status[hop] = LATE if allowed is not None and gap > allowed else OK
 
     judge("local_age", None if local is None else now - local, max_lag)
@@ -611,8 +616,53 @@ HOP_LABELS = {
 }
 
 
+def _reason(r: Result, hop: str) -> str:
+    """Why a hop's status is unknown: the error of the copy that couldn't be read."""
+    if r.status.get(hop) != UNKNOWN:
+        return ""
+    far = {"logger_to_local": r.logger, "local_age": None}.get(hop, r.remote)
+    copy = far if far and far.error else r.local
+    return copy.error or "no newest record"
+
+
+def render_csv(results: list[Result]) -> str:
+    """Every audited table, one row each, for a spreadsheet.
+
+    Per hop: status, lag in hours (a number, so it sorts) and the reason
+    when the status is unknown. Empty cells: the hop doesn't apply.
+    """
+    columns = ["site", "dataset", "table", "worst"]
+    columns += ["newest_logger", "newest_vm", "newest_uqrdm"]
+    for hop in HOP_LABELS:
+        columns += [f"{hop}_status", f"{hop}_lag_h", f"{hop}_reason"]
+    columns += ["note"]
+    out = io.StringIO()
+    writer = csv.DictWriter(out, columns, lineterminator="\n")
+    writer.writeheader()
+    for r in results:
+        row = {
+            "site": r.site,
+            "dataset": r.dataset,
+            "table": r.name,
+            "worst": r.worst,
+            "newest_logger": r.logger.newest if r.logger else None,
+            "newest_vm": r.local.newest,
+            "newest_uqrdm": r.remote.newest if r.remote else None,
+            "note": r.logger.note if r.logger else None,
+        }
+        for hop in r.status:
+            row[f"{hop}_status"] = r.status[hop]
+            row[f"{hop}_lag_h"] = r.lag_hours.get(hop)
+            row[f"{hop}_reason"] = _reason(r, hop)
+        writer.writerow(row)
+    return out.getvalue()
+
+
 def render_report(results: list[Result]) -> str:
-    """A markdown report: problems first, then a per-site table."""
+    """A markdown report of what needs attention: late and unknown hops.
+
+    The full listing is the CSV (``render_csv``).
+    """
     when = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     counts = pd.Series([r.worst for r in results]).value_counts()
     lines = [
@@ -624,30 +674,23 @@ def render_report(results: list[Result]) -> str:
         + ".",
         "",
         "Lags are measured on the logger clock. A UQRDM copy may be up to "
-        f"{REMOTE_ALLOWANCE.days} days behind (nightly push) before it counts as late.",
+        f"{REMOTE_ALLOWANCE.days} days behind (nightly push) before it counts as late. "
+        f"Every table, with all hops, is in {CSV_FILE}.",
         "",
     ]
 
-    def row(r: Result, problems_only: bool) -> str | None:
+    def row(r: Result) -> str | None:
         cells = []
         for hop, label in HOP_LABELS.items():
             if hop not in r.status:
                 continue
             status = r.status[hop]
-            if problems_only and status == OK:
+            if status == OK:
                 continue
-            detail = r.lag.get(hop, "")
-            if status == UNKNOWN:
-                far = {"logger_to_local": r.logger, "local_age": None}.get(
-                    hop, r.remote
-                )
-                copy = far if far and far.error else r.local
-                detail = copy.error or "no newest record"
+            detail = _reason(r, hop) or r.lag.get(hop, "")
             cells.append(f"{label}: **{status}** {detail}".strip())
-        if problems_only and not cells:
+        if not cells:
             return None
-        if r.logger and r.logger.note and not problems_only:
-            cells.append(f"note: {r.logger.note}")
         newest = r.local.newest[:16] if r.local.newest else "—"
         return (
             f"| {r.site} | {r.dataset} | `{r.name}` | {newest} | "
@@ -659,15 +702,14 @@ def render_report(results: list[Result]) -> str:
         "| Site | Dataset | Table / files | Newest on VM | Hops |",
         "|---|---|---|---|---|",
     ]
-    late = [x for r in results if r.worst == LATE and (x := row(r, True))]
-    unknown = [x for r in results if r.worst == UNKNOWN and (x := row(r, True))]
+    late = [x for r in results if r.worst == LATE and (x := row(r))]
+    unknown = [x for r in results if r.worst == UNKNOWN and (x := row(r))]
     lines += ["## Late", ""] + (header + late if late else ["Nothing late."]) + [""]
     lines += (
         ["## Unknown", ""]
         + (header + unknown if unknown else ["Nothing unknown."])
         + [""]
     )
-    lines += ["## All", ""] + header + [row(r, False) for r in results] + [""]
     return "\n".join(lines)
 
 
@@ -682,10 +724,14 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--no-remote", action="store_true", help="skip the UQRDM hop")
     parser.add_argument("--report", type=Path, help="write the markdown report here")
+    parser.add_argument("--csv", type=Path, help="write the CSV listing here")
     parser.add_argument("--json", action="store_true", help="write the state file")
     args = parser.parse_args(argv)
     results = run_audit(args.site, not args.no_logger, not args.no_remote)
     report = render_report(results)
+    if args.csv:
+        args.csv.write_text(render_csv(results))
+        print(f"wrote {args.csv}")
     if args.report:
         args.report.write_text(report)
         print(f"wrote {args.report}")

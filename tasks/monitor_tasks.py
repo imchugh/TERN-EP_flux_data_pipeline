@@ -30,8 +30,9 @@ def audit_freshness() -> None:
     """Freshness audit: newest record on each logger, on this VM and on UQRDM.
 
     Writes the state file (network state folder: freshness.json, plus a dated
-    copy in freshness_history/) and the report
-    (/mnt/Network/Documents/freshness_report.md). Information only.
+    copy in freshness_history/), the report of late and unknown hops
+    (/mnt/Network/Documents/freshness_report.md) and every table as a CSV
+    (freshness_report.csv, beside it). Information only.
     """
     from pathlib import Path
 
@@ -39,6 +40,6 @@ def audit_freshness() -> None:
 
     results = freshness.run_audit()
     freshness.write_state(results, keep_history=True)
-    Path("/mnt/Network/Documents", freshness.REPORT_FILE).write_text(
-        freshness.render_report(results)
-    )
+    documents = Path("/mnt/Network/Documents")
+    (documents / freshness.REPORT_FILE).write_text(freshness.render_report(results))
+    (documents / freshness.CSV_FILE).write_text(freshness.render_csv(results))
