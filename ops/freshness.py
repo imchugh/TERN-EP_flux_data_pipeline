@@ -651,7 +651,7 @@ def render_report(results: list[Result]) -> str:
         newest = r.local.newest[:16] if r.local.newest else "—"
         return (
             f"| {r.site} | {r.dataset} | `{r.name}` | {newest} | "
-            + "<br>".join(cells)
+            + "; ".join(cells)
             + " |"
         )
 
