@@ -124,14 +124,13 @@ Boyagin:
         PakBus address (PakBus routing)
 Calperum:
   modem:
-    type: Sierra RV50X
+    type: Maxon Datamax MA100-1020
     vpn_ip: 10.8.1.3
     subnet: 192.168.3.0/24
     web_port: 80
     routable: true
     sim_supplier: JCU(6)
     sim_provider: Telstra
-    note: 'modem type conflict in the old spreadsheet: Modems sheet said ''Maxon Datamax Lora MA100-1020'''
   loggers:
     ec:
       model: CR1000X
@@ -156,7 +155,6 @@ CowBay:
     vpn_ip: 10.8.1.51
     subnet: 192.168.51.0/24
     web_port: 80
-    note: 'PROVISIONAL type (user, 2026-12-02): a Teltonika at 192.168.51.1, most likely an RUT955 - confirm'
   loggers:
     ec:
       model: CR1000X
@@ -455,12 +453,11 @@ RobsonCreek:
       pakbus_addr: 101
 SilverPlains:
   modem:
-    type: Sierra RV50X
+    type: Maxon Datamax MA100-1020
     vpn_ip: 10.8.1.53
     subnet: 192.168.53.0/24
     web_port: 80
     routable: true
-    note: 'modem type conflict in the old spreadsheet: Modems sheet said ''Maxon Datamax Lora MA100-1020'''
   loggers:
     ec:
       model: CR1000X
