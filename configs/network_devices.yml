@@ -302,7 +302,7 @@ GreatWesternWoodlands:
       tables:
       - flux
       - CS650data
-      note: no data from this serial on this VM; retired or not collected?
+      note: alive, but no longer collects flux data; deliberately not collected (user, 2026-12-04)
 HowardSprings:
   modem:
     type: Maxon Datamax Lora MA100-1020
