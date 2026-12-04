@@ -37,8 +37,9 @@ AlpinePeatland:
     vpn_ip: 10.8.1.65
     subnet: 192.168.65.0/24
     web_port: 80
-    note: LoggerNet reaches this site through dynamic DNS (fallscreek.thruhere.net:6785), not this VPN address;
-      the VPN route doesn't answer - check which is current
+    note: Current route is dynamic DNS (fallscreek.thruhere.net:6785), used by LoggerNet. OpenVPN certificate is
+      on the modem and a test connection succeeded; the switch to this VPN address (gateway/IP mapping) waits for
+      the operator's next site visit (user, 2026-12-04). Until then the logger can't be reached over the VPN.
   loggers:
     ec:
       model: CR3000
