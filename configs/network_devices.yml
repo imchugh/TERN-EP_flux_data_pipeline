@@ -41,6 +41,9 @@ AlpinePeatland:
       the VPN route doesn't answer - check which is current
   loggers:
     ec:
+      model: CR3000
+      serial: '4689'
+      tcp_port: 6785
       pakbus_addr: 1
 Boolcoomatta:
   modem:
