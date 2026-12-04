@@ -274,10 +274,6 @@ Gingin:
       ip: 192.168.5.101
       tcp_port: 26785
       pakbus_addr: 2
-    ec_under:
-      ip: 192.168.5.100
-      tcp_port: 36785
-      pakbus_addr: 3
 GreatWesternWoodlands:
   modem:
     type: Maxon Datamax MA100-1010
