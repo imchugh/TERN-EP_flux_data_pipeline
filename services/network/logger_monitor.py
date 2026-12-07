@@ -80,7 +80,7 @@ def check_logger_status(site: str) -> dict[str, Any]:
         KeyError: If ``site`` has no modem in the device registry.
     """
     ip_addr, _ = DEVICES.logger_endpoint(site, "ec")
-    auth = credentials.get_login("LOGGERS", site, "ec", required=False)
+    auth = credentials.get_logger_login(site, "ec")
     logger.info(
         "check_logger_status",
         extra={"site": site, "ip_addr": ip_addr, "authenticated": auth is not None},

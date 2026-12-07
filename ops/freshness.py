@@ -228,7 +228,7 @@ def _logger_newest(
     except (KeyError, ValueError) as exc:
         return {t: Copy(error=f"no address: {exc}") for t, _, _ in tables}
     registry_serial = devices.root[site].loggers[logger_name].serial
-    auth = credentials.get_login("LOGGERS", site, logger_name, required=False)
+    auth = credentials.get_logger_login(site, logger_name)
     with LoggerClient(ip_addr=ip, auth=auth) as client:
         for table, station, serial in tables:
             try:

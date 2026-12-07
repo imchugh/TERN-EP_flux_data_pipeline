@@ -5,9 +5,10 @@
     python -m tools.site_connections --list                # sites in the registry
 
 Facts come from configs/network_devices.yml, secrets from the secrets file
-(MODEMS, LOGGERS.<site>.<logger>, PAKBUS, SIMS). Secrets are printed to this
-terminal only:
-never pipe them into logs or tickets.
+(MODEMS, LOGGERS.<site>.<logger>, SIMS; the HTTP login is admin + the web
+password or else the PakBus key, see credentials.get_logger_login).
+Secrets are printed to this terminal only: never pipe them into logs or
+tickets.
 """
 
 import argparse
@@ -87,20 +88,16 @@ def show(site: str, with_secrets: bool = False) -> str:
             if value is not None:
                 out.append(_line(label, value))
         if with_secrets:
-            pk = secrets.get("PAKBUS", {}).get(site, {}).get(name, {})
+            pk = credentials.get_logger_secrets(site, name)
             for key, label in (
                 ("TCP_PASSWORD", "TCP password"),
-                ("ENCRYPTION_KEY", "PakBus key"),
+                ("PAKBUS_ENCRYPTION_KEY", "PakBus key"),
             ):
                 if pk.get(key):
                     out.append(_line(label, pk[key]))
-            http = secrets.get("LOGGERS", {}).get(site, {}).get(name)
-            if http:
-                out.append(
-                    _line(
-                        "HTTP login", f"{http.get('USERNAME')} / {http.get('PASSWORD')}"
-                    )
-                )
+            if http := credentials.get_logger_login(site, name):
+                source = "web password" if pk.get("WEB_PASSWORD") else "PakBus key"
+                out.append(_line("HTTP login", f"{http[0]} / {http[1]}  [{source}]"))
     return "\n".join(out)
 
 

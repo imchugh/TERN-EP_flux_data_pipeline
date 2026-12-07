@@ -11,12 +11,17 @@ SECRETS_YML = """\
 SITE_DETAILS: {USERNAME: sparql_user, PASSWORD: sparql_pw}
 MODEMS:
   Calperum: {USERNAME: root, PASSWORD: modem_pw}
+  Bad: "bare"
 LOGGERS:
-  Calperum:
-    ec: {USERNAME: admin, PASSWORD: "1234"}
-  Gingin:
-    ec: "5678"
-    ancillary: {USERNAME: admin, PASSWORD: AB12-CD34-EF56}
+  Whroo:
+    ec: {PAKBUS_ENCRYPTION_KEY: pakbus_key, WEB_PASSWORD: web_pw}
+  Dookie3:
+    ec: {PAKBUS_ENCRYPTION_KEY: "4321"}
+  CowBay:
+    ec: {TCP_PASSWORD: tcp_pw}
+  Bad:
+    ec: bare_value
+    soil: {PASSWORD: old_shape}
 """
 
 
@@ -42,34 +47,49 @@ class TestGetLogin(unittest.TestCase):
             credentials.get_login("MODEMS", "Calperum"), ("root", "modem_pw")
         )
 
-    def test_nested_entry_per_logger(self):
-        # A numeric-looking UID must come back as given (quoted in YAML).
-        self.assertEqual(
-            credentials.get_login("LOGGERS", "Calperum", "ec"), ("admin", "1234")
-        )
-        self.assertEqual(
-            credentials.get_login("LOGGERS", "Gingin", "ancillary"),
-            ("admin", "AB12-CD34-EF56"),
-        )
-
     def test_missing_entry_optional_returns_none(self):
-        self.assertIsNone(
-            credentials.get_login("LOGGERS", "Yanco", "ec", required=False)
-        )
-        self.assertIsNone(
-            credentials.get_login("LOGGERS", "Calperum", "soil", required=False)
-        )
+        self.assertIsNone(credentials.get_login("MODEMS", "Yanco", required=False))
         self.assertIsNone(credentials.get_login("NOPE", "Yanco", required=False))
 
     def test_missing_required_raises(self):
         with self.assertRaises(KeyError):
-            credentials.get_login("LOGGERS", "Yanco", "ec")
+            credentials.get_login("MODEMS", "Yanco")
         with self.assertRaises(KeyError):
             credentials.get_login("NOPE")
 
     def test_malformed_entry_raises_even_if_optional(self):
-        with self.assertRaisesRegex(ValueError, "LOGGERS.Gingin.ec"):
-            credentials.get_login("LOGGERS", "Gingin", "ec", required=False)
+        with self.assertRaisesRegex(ValueError, "MODEMS.Bad"):
+            credentials.get_login("MODEMS", "Bad", required=False)
+
+    def test_logger_secrets(self):
+        self.assertEqual(
+            credentials.get_logger_secrets("CowBay", "ec"), {"TCP_PASSWORD": "tcp_pw"}
+        )
+        self.assertEqual(credentials.get_logger_secrets("Yanco", "ec"), {})
+
+    def test_logger_login_web_password_wins_over_pakbus_key(self):
+        self.assertEqual(
+            credentials.get_logger_login("Whroo", "ec"), ("admin", "web_pw")
+        )
+
+    def test_logger_login_falls_back_to_pakbus_key(self):
+        # A numeric-looking UID must come back as given (quoted in YAML).
+        self.assertEqual(
+            credentials.get_logger_login("Dookie3", "ec"), ("admin", "4321")
+        )
+
+    def test_logger_login_none_without_key(self):
+        # A TCP password alone is not a web login; no entry at all -> None.
+        self.assertIsNone(credentials.get_logger_login("CowBay", "ec"))
+        self.assertIsNone(credentials.get_logger_login("Yanco", "ec"))
+        self.assertIsNone(credentials.get_logger_login("Dookie3", "soil"))
+
+    def test_logger_entry_malformed_raises(self):
+        with self.assertRaisesRegex(ValueError, "LOGGERS.Bad.ec"):
+            credentials.get_logger_login("Bad", "ec")
+        # The pre-2026-12-08 USERNAME/PASSWORD shape is rejected, not ignored.
+        with self.assertRaisesRegex(ValueError, "LOGGERS.Bad.soil"):
+            credentials.get_logger_secrets("Bad", "soil")
 
 
 if __name__ == "__main__":

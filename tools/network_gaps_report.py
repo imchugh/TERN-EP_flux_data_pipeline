@@ -69,8 +69,6 @@ def _probe(site, name, ip, auth):
 def build(probe: bool) -> str:
     """Return the report as Markdown."""
     dev = load_devices()
-    secrets = credentials.load_secrets()
-    logins = secrets.get("LOGGERS") or {}
     lines = [
         "# Network device registry: gaps and inconsistencies",
         "",
@@ -191,7 +189,7 @@ def build(probe: bool) -> str:
                 if len(sharers) > 1 and not owner:
                     behind.append(f"{site}/{name}")
                 else:
-                    auth = credentials.get_login("LOGGERS", site, name, required=False)
+                    auth = credentials.get_logger_login(site, name)
                     targets.append((site, name, str(lg.ip), auth))
         with ThreadPoolExecutor(8) as ex:
             results = list(ex.map(lambda t: _probe(*t), targets))
@@ -199,7 +197,7 @@ def build(probe: bool) -> str:
         names_off = []
         for site, name, kind, station, serial, _model in results:
             if kind != "answers":
-                has_login = bool((logins.get(site) or {}).get(name))
+                has_login = credentials.get_logger_login(site, name) is not None
                 status[kind].append(
                     f"{site}/{name}"
                     + (

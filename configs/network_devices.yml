@@ -212,6 +212,8 @@ Dookie3:
     web_port: 80
   loggers:
     ec:
+      model: CR1000X
+      serial: '63153'
       ip: 192.168.67.100
       tcp_port: 6785
       pakbus_addr: 1
@@ -587,6 +589,8 @@ Whroo:
     sim_provider: Telstra
   loggers:
     ec:
+      model: CR1000X
+      serial: '63324'
       ip: 192.168.14.100
       tcp_port: 6785
       pakbus_addr: 1

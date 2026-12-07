@@ -143,7 +143,9 @@ class LoggerIdentityTestCase(unittest.TestCase):
         client.request.side_effect = side_effect or (lambda *a, **k: reply)
         with (
             mock.patch.object(freshness, "LoggerClient", return_value=client),
-            mock.patch.object(freshness.credentials, "get_login", return_value=None),
+            mock.patch.object(
+                freshness.credentials, "get_logger_login", return_value=None
+            ),
         ):
             return freshness._logger_newest(
                 "Site",

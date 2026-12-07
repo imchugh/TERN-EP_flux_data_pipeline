@@ -6,8 +6,8 @@ tables). Secrets for the same devices live in the secrets file
 (``infrastructure.credentials``), keyed by the same site and logger names:
 
     MODEMS:  {<site>: {USERNAME, PASSWORD[, ALT]}}     modem web logins
-    LOGGERS: {<site>: {<logger>: {USERNAME, PASSWORD}}} logger HTTP API logins
-    PAKBUS:  {<site>: {<logger>: {TCP_PASSWORD, ENCRYPTION_KEY}}}
+    LOGGERS: {<site>: {<logger>: {PAKBUS_ENCRYPTION_KEY, TCP_PASSWORD,
+                                  WEB_PASSWORD}}}   all optional; see credentials
     SIMS:    {<site>: {NUMBER}}
 
 File shape::
