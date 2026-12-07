@@ -1,7 +1,7 @@
 """The network device registry: each site's modem and dataloggers.
 
 ``configs/network_devices.yml`` holds the non-secret facts (modem type and
-addresses, SIM supplier, logger model, serial, addresses, PakBus address,
+addresses, logger model, serial, addresses, PakBus address,
 tables). Secrets for the same devices live in the secrets file
 (``infrastructure.credentials``), keyed by the same site and logger names:
 
@@ -13,7 +13,7 @@ tables). Secrets for the same devices live in the secrets file
 File shape::
 
     <Site>:
-      modem: {type, vpn_ip, subnet, web_port, routable, sim_supplier, sim_provider}
+      modem: {type, vpn_ip, subnet, web_port, routable, note}
       loggers:
         ec: {model, serial, mac, ip, tcp_port, pakbus_addr, tables}
         soil: {...}
@@ -48,8 +48,6 @@ class Modem(BaseModel):
     subnet: ipaddress.IPv4Network
     web_port: int = 80
     routable: bool | None = None
-    sim_supplier: str | None = None
-    sim_provider: str | None = None
     note: str | None = None
 
 

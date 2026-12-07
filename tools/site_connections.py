@@ -45,10 +45,6 @@ def show(site: str, with_secrets: bool = False) -> str:
             ),
             ("subnet", m.subnet),
             ("routable", m.routable),
-            (
-                "SIM",
-                " / ".join(x for x in (m.sim_supplier, m.sim_provider) if x) or None,
-            ),
             ("note", m.note),
         ):
             if value is not None:

@@ -65,8 +65,6 @@ Boyagin:
     subnet: 192.168.2.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR3000
@@ -133,8 +131,6 @@ Calperum:
     subnet: 192.168.3.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU(6)
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000X
@@ -196,8 +192,6 @@ Dookie2:
     vpn_ip: 10.8.1.66
     subnet: 192.168.66.0/24
     web_port: 80
-    sim_supplier: JCU
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000X
@@ -224,8 +218,6 @@ Fletcherview:
     subnet: 192.168.13.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU(12)
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR3000
@@ -256,8 +248,6 @@ Gingin:
     subnet: 192.168.5.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000X
@@ -316,8 +306,6 @@ HowardSprings:
     subnet: 192.168.54.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU(3)
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000X
@@ -334,8 +322,6 @@ Litchfield:
     subnet: 192.168.7.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR6
@@ -404,8 +390,6 @@ Ridgefield:
     subnet: 192.168.57.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU(8)
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000X
@@ -489,8 +473,6 @@ SturtPlains:
     subnet: 192.168.56.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU(5)
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR6
@@ -504,8 +486,6 @@ TiTreeEast:
     vpn_ip: 10.8.1.52
     subnet: 192.168.52.0/24
     web_port: 80
-    sim_supplier: JCU
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000X
@@ -522,8 +502,6 @@ Tumbarumba:
     subnet: 192.168.10.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR6
@@ -568,7 +546,6 @@ Wellington:
     subnet: 192.168.59.0/24
     web_port: 80
     routable: true
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR6
@@ -585,8 +562,6 @@ Whroo:
     subnet: 192.168.14.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU(4)
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000X
@@ -607,8 +582,6 @@ WombatStateForest:
     subnet: 192.168.12.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR6
@@ -631,8 +604,6 @@ Yanco:
     subnet: 192.168.58.0/24
     web_port: 80
     routable: true
-    sim_supplier: JCU(13)
-    sim_provider: Telstra
   loggers:
     ec:
       model: CR1000
