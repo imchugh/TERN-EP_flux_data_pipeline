@@ -287,8 +287,9 @@ GreatWesternWoodlands:
       tables:
       - flux
       - oneminutemet
-      note: Replacement logger, installed 2026-12-01 because the previous one (CR3000 39048, MAC 00:d0:2c:0a:98:88)
-        was malfunctioning; it stopped logging 2026-11-04. Its MAC is unknown and its station name is still '13597'.
+      note: Replacement logger, swapped in on the late-November 2026 comms visit because the previous one (CR3000
+        39048, MAC 00:d0:2c:0a:98:88) was malfunctioning (comms lost 2026-11-04). Its clock was at 1988 until set on
+        2026-12-08; it has logged since 2026-12-01 16:00. Its MAC is unknown and its station name is still '13597'.
         Expected to be replaced by a CR1000X.
     ec_under:
       model: CR3000
