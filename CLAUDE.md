@@ -7,7 +7,7 @@
 - `rapidfuzz` is installed in `ep_cntl` (used by `services/metadata/instrument_registry.py` for fuzzy instrument name matching)
 - `ruff` (formatting/linting, see `pyproject.toml`) and `git-filter-repo` are pip-installed in `ep_cntl`, not conda-installed
 - Tests: `python -m unittest discover -s tests` (pytest isn't installed).
-- **Site config files**: `/opt/TERN_EP/site_configs/operational/` — per-site YAML configs (e.g. `MyallValeA.yml`), a separate git repo.
+- **Site config files**: `/opt/TERN_EP/site_configs/operational/{L1,L2,L3}/` — per-site, per-level YAML configs (e.g. `L1/MyallValeA.yml`), a separate git repo.
 
 ## Project Purpose
 
@@ -84,10 +84,11 @@ TERN config lives in `configs/` (`infrastructure.paths.CONFIG_PATH`); load by na
 - `configs/data_inventory.yml` — which datasets TERN holds or collects per site (facts: route, original copy, dates, files, retention); `tasks.csv` holds the switches. Schema `ops/inventory.py`; seeded once by `tools/seed_inventory.py`, edited by hand since; `tests/test_inventory.py` checks it against site metadata, the L1 configs, `tasks.csv` and the raw-data folders (a task can only be enabled where its dataset exists).
 - `configs/network_devices.yml` — each site's modem and dataloggers (VPN/subnet addresses, model, serial, IP, port, PakBus address; schema `ops/devices.py`, replaced `vpn_ip.yml` 2026-12-01). Secrets for the same devices are in the secrets file: `MODEMS.<site>` (modem logins), `LOGGERS.<site>.<logger>` (`PAKBUS_ENCRYPTION_KEY`, `TCP_PASSWORD`, `WEB_PASSWORD` only where it differs from the key; web user `admin`), `SIMS.<site>`; `python -m tools.site_connections SITE [--secrets]` shows them; `python -m tools.network_gaps_report --probe` writes `/mnt/Network/Documents/network_device_gaps.md` (address-convention breaks, shared PakBus connection points, missing details, unreachable/login-refused loggers, station-name mismatches) — regenerate after registry changes.
 - `configs/tasks.csv` (per-site task enablement), `soil_variables.yml`, `sparql_query_configs.yml`, `instrument_quantity_map.yml`, `instrument_name_corrections.yml`
-- `/opt/TERN_EP/site_configs/operational/{SiteName}.yml` — **L1** per-site variable specs (fluxcore's site-config schema), file mappings, instrument metadata; `legacy/` holds earlier-generation snapshots, `templates/` PyFluxPro reference control files.
+- `/opt/TERN_EP/site_configs/operational/L1/{SiteName}.yml` — **L1** per-site variable specs (fluxcore's site-config schema), file mappings, instrument metadata; `legacy/` holds earlier-generation snapshots, `templates/` PyFluxPro reference control files.
 - `/opt/TERN_EP/site_configs/operational/L2/{SiteName}.yml` — **L2** per-site QC overrides (deltas over fluxcore's `qc/` defaults; semantics in fluxcore's CLAUDE.md), shaped like the L1 config: `site:` (must match the filename) + `variables:`, the `site_config_files_L2` stream in `paths.yml`, loaded by `services/metadata/qc_config_loader.py`.
+- `/opt/TERN_EP/site_configs/operational/L3/{SiteName}.yml` — **L3** (DRAFT, not yet run) per-site processing choices over fluxcore's `configs/l3/` defaults (schema `fluxcore.services.metadata.l3_config_schema`): `flux_preference`, the explicit `soil_arrays` (no default) and `series` overrides; the `site_config_files_L3` stream. Each site's `soil_arrays` were seeded 2026-12-10 by the one-off `tools/draft_l3_soil_arrays.py` and are edited by hand since.
 
-L1 and L2 configs deliberately live in separate folders: `SiteRegistry.names()` and `ui/app.py` derive site names from `SITE_CONFIG_DIR.glob("*.yml")` (non-recursive), so an L2 file in the L1 folder would register as a bogus site.
+Each level has its own sibling folder (L1 moved from `operational/` itself into `operational/L1/` 2026-12-10): `SiteRegistry.names()` and `ui/app.py` derive site names from `SITE_CONFIG_DIR.glob("*.yml")` on the L1 folder, so nothing but L1 configs may go there.
 
 ### Site config: `instrument` field notation
 

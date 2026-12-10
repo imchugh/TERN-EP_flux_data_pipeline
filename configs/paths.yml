@@ -6,11 +6,13 @@ configs:
     local: /opt/TERN_EP
   stream:
     site_config_files:
-      local: site_configs/operational
+      local: site_configs/operational/L1
     site_config_files_legacy:
       local: site_configs/legacy
     site_config_files_L2:
       local: site_configs/operational/L2
+    site_config_files_L3:
+      local: site_configs/operational/L3
     instrument_validation_cache:
       local: site_configs/instrument_validation_cache.json
     secrets:
