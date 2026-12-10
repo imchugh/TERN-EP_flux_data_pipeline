@@ -371,14 +371,30 @@ def _tob3_field_size(fmt: str) -> int:
     return _TOB3_SIZES[fmt]
 
 
+def _table_span_ms(tbl: list[str], step_ms: float) -> float:
+    """Time a TOB3 table can hold: declared size in records × interval (ms).
+
+    0 when the header's size field isn't a positive number.
+    """
+    try:
+        n_records = int(tbl[3])
+    except (IndexError, ValueError):
+        return 0.0
+    return max(n_records, 0) * step_ms
+
+
 def index_tob3_file(path: str | Path, max_skew_days: float = 2.0) -> RecordIndex:
     """Index a TOB3 file from its frame headers and footers, without decoding data.
 
     Frames whose validation stamp doesn't match (unwritten or stale space)
-    are skipped; so are frames timestamped more than ``max_skew_days`` from
-    the file's median (corrupt frames that pass the stamp check by
-    chance), counted in ``dropped``. Minor (part-filled) frames contribute
-    only the records they hold.
+    are skipped; so are frames timestamped further from the file's median
+    than the larger of ``max_skew_days`` and the span the table can hold
+    (its declared size in records × its interval), counted in ``dropped``:
+    corrupt frames that pass the stamp check by chance. The table span
+    matters for a card ring file (e.g. a 30-min table of 2016 records holds
+    42 days), where a fixed window would discard genuine records; a daily
+    fast-data file keeps the ``max_skew_days`` window. Minor (part-filled)
+    frames contribute only the records they hold.
     """
     path = Path(path)
     with open(path, "rb") as fh:
@@ -421,7 +437,8 @@ def index_tob3_file(path: str | Path, max_skew_days: float = 2.0) -> RecordIndex
     dropped = 0
     if len(f):
         med = np.sort(t0)[len(t0) // 2]
-        near = np.abs(t0 - med) <= np.timedelta64(int(max_skew_days * 86_400_000), "ms")
+        window_ms = max(max_skew_days * 86_400_000, _table_span_ms(tbl, step_ms))
+        near = np.abs(t0 - med) <= np.timedelta64(int(window_ms), "ms")
         dropped = int((~near).sum())
         f, t0 = f[near], t0[near]
     # Blocks of records: (start time, first record, count). A frame whose

@@ -25,7 +25,7 @@ def _toa5(rows, header=True):
     return lines
 
 
-def _tob3(path, frames, framesize=64, step="100 MSEC", stamp=1000):
+def _tob3(path, frames, framesize=64, step="100 MSEC", stamp=1000, n_records=1000):
     """Write a TOB3 file: 2 IEEE4B fields per record (8 bytes).
 
     Each frame is either (t0, rec0), a full frame, or a list of minor
@@ -38,7 +38,7 @@ def _tob3(path, frames, framesize=64, step="100 MSEC", stamp=1000):
     per = (framesize - 16) // recsize
     head = [
         '"TOB3","Site_EC","CR1000X","123","OS","CPU:p","1","2026-01-01 00:00:00"',
-        f'"ts_data","{step}","{framesize}","1000","{stamp}","Sec100Usec","0","0","1"',
+        f'"ts_data","{step}","{framesize}","{n_records}","{stamp}","Sec100Usec","0","0","1"',
         '"Ux","Uy"',
         '"m/s","m/s"',
         '"Smp","Smp"',
@@ -177,6 +177,21 @@ class Tob3TestCase(unittest.TestCase):
         idx = ri.index_tob3_file(self.path)
         self.assertEqual(idx.dropped, 1)
         self.assertEqual(len(idx), 12)
+
+    def test_card_ring_file_keeps_its_whole_span(self):
+        # A 30-min card table of 2016 records spans 42 days: frames weeks
+        # from the median are genuine and kept; a frame years off is not.
+        start = np.datetime64("2026-10-01T00:00:00", "s")
+        frames = [
+            (str(start + np.timedelta64(3 * 3600 * i, "s")), 1 + 6 * i)
+            for i in range(320)  # 6 half-hours a frame: 40 days
+        ]
+        frames.append(("2045-01-01T00:00:00.0", 9999))
+        _tob3(self.path, frames, step="30 MIN", n_records=2016)
+        idx = ri.index_tob3_file(self.path)
+        self.assertEqual(idx.dropped, 1)
+        self.assertEqual(len(idx), 320 * 6)
+        self.assertEqual(idx.gaps("30min"), [])
 
     def test_index_file_dispatches_on_format(self):
         _tob3(self.path, [("2026-01-01T00:00:00.1", 1)])
