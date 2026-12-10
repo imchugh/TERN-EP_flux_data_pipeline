@@ -5,8 +5,9 @@ config names its arrays explicitly. This drafts them, for review, by matching na
 
 - one array per plate, keyed by its horizontal-location letter (and
   replicate number, where a letter has several plates);
-- per Ts/Sws, one candidate per letter: its sensor in the layer above the plate
-  (depth <= plate depth) nearest the layer's middle, else its shallowest;
+- per Ts/Sws, one candidate per letter (and replicate): its sensor in the
+  layer above the plate (depth <= plate depth) nearest the layer's middle,
+  else its shallowest;
 - candidates in the layer above the plate before any below it; within that,
   the plate's own letter, then unlettered sensors, then other plates' letters,
   then other letters (profiles), nearest letter first;
@@ -51,7 +52,7 @@ def _soil_sensors(names):
             and not (p.qualifier or p.statistic_id or p.variable_type_id)
         ):
             depth = float(p.vertical_location.rstrip("m"))
-            out[p.quantity].append((name, depth, p.horizontal_location))
+            out[p.quantity].append((name, depth, p.horizontal_location, p.replicate))
     return out
 
 
@@ -64,9 +65,9 @@ def _choose(sensors, plate_depth, letter, plate_letters):
     def score(s):
         return (below(s), abs(s[1] - plate_depth / 2), s[0])
 
-    by_letter = {}
+    by_letter = {}  # one candidate per letter and replicate
     for s in sensors:
-        by_letter.setdefault(s[2], []).append(s)
+        by_letter.setdefault((s[2], s[3]), []).append(s)
 
     def rank(x):
         """The array's own letter, then unlettered, other plates, profiles."""
@@ -80,7 +81,7 @@ def _choose(sensors, plate_depth, letter, plate_letters):
         return (tier, distance, x or "")
 
     best = [min(group, key=score) for group in by_letter.values()]
-    best.sort(key=lambda s: (below(s), rank(s[2]), score(s)))
+    best.sort(key=lambda s: (below(s), rank(s[2]), s[3] or "", score(s)))
     if not best:
         return []
     # Sensors in the layer above the plate first; below it only if none is.
@@ -96,7 +97,9 @@ def draft_site(names):
     sensors = _soil_sensors(names)
     plate_letters = {s[2] for s in sensors["Fg"]}
     arrays = {}
-    for name, depth, letter in sorted(sensors["Fg"], key=lambda s: (s[2] or "", s[0])):
+    for name, depth, letter, _ in sorted(
+        sensors["Fg"], key=lambda s: (s[2] or "", s[0])
+    ):
         replicate = parse_variable_name(name).replicate or ""
         arrays[f"{letter}{replicate}" if letter else name] = {
             "Fg": name,
