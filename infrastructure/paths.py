@@ -89,7 +89,7 @@ def get_remote_stream_path(resource: str, stream: str, site: str | None = None) 
 
 
 def homogenised_zarr_dir(level: str) -> pathlib.Path:
-    """Directory holding every site's Zarr store for a level ('L1' or 'L2')."""
+    """Directory holding every site's Zarr store for a level ('L1', 'L2' or 'L3')."""
     return get_local_stream_path("homogenised_data", "zarr") / level
 
 

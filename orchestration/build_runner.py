@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""TERN-adapter wrappers for the L1/L2 Zarr and NetCDF builders.
+"""TERN-adapter wrappers for the L1/L2/L3 Zarr and NetCDF builders.
 
 fluxcore's builders (build_L1_zarr, build_L1_nc, build_L2_zarr,
-build_L2_nc) take a SiteContext / SiteQCConfig and
+build_L2_nc, build_L3_zarr) take a SiteContext / SiteQCConfig / L3 config and
 explicit directories. These wrappers resolve a bare TERN site name to those:
-the context via SiteRegistry, the QC config via qc_config_loader, the
+the context via SiteRegistry, the QC config via qc_config_loader, the L3
+config via l3_config_loader, the
 directories via the homogenised_data streams in configs/paths.yml, and the
 network global attributes from configs/nc_metadata.yml.
 
@@ -17,6 +18,8 @@ Usage (from project root, with ep_cntl activated):
         [--output-dir DIR]
     python -m orchestration.build_runner L2-nc SITE [--year YEAR] \
         [--zarr-dir DIR] [--output-dir DIR]
+    python -m orchestration.build_runner L3-zarr SITE [--output-dir DIR] \
+        [--geometry-policy {allow,flag,forbid}]
 
 NetCDF is always exported from a Zarr store. For a legacy-config build, write
 the store somewhere separate first, then export from it:
@@ -27,9 +30,17 @@ the store somewhere separate first, then export from it:
 import argparse
 import pathlib
 
-from fluxcore import build_L1_nc, build_L1_zarr, build_L2_nc, build_L2_zarr
+from fluxcore import (
+    GeometryPolicy,
+    build_L1_nc,
+    build_L1_zarr,
+    build_L2_nc,
+    build_L2_zarr,
+    build_L3_zarr,
+)
 
 from infrastructure import config_loader, paths
+from services.metadata.l3_config_loader import load_site_l3_config
 from services.metadata.qc_config_loader import load_site_qc_config
 from services.metadata.site_registry import SiteRegistry
 
@@ -123,9 +134,24 @@ def build_L2_nc_from_zarr_for_site(
     )
 
 
+def build_L3_zarr_for_site(
+    site: str,
+    output_dir: pathlib.Path | str | None = None,
+    l2_dir: pathlib.Path | str | None = None,
+    geometry_policy: GeometryPolicy | str = GeometryPolicy.ALLOW,
+) -> pathlib.Path:
+    """Full rebuild of a site's L3 Zarr store (see build_L3_zarr.build)."""
+    return build_L3_zarr.build(
+        load_site_l3_config(site),
+        output_dir=output_dir or paths.homogenised_zarr_dir("L3"),
+        l2_dir=l2_dir or paths.homogenised_zarr_dir("L2"),
+        geometry_policy=GeometryPolicy(geometry_policy),
+    )
+
+
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build a TERN site's L1/L2 Zarr store or NetCDF files."
+        description="Build a TERN site's L1/L2/L3 Zarr store or NetCDF files."
     )
     sub = parser.add_subparsers(dest="target", required=True)
 
@@ -170,6 +196,15 @@ def _parse_args() -> argparse.Namespace:
     add_common(p)
     add_zarr_dir(p)
 
+    p = sub.add_parser("L3-zarr", help="Build the L3 Zarr store (full rebuild).")
+    add_common(p, year=False)
+    p.add_argument(
+        "--geometry-policy",
+        choices=[g.value for g in GeometryPolicy],
+        default=GeometryPolicy.ALLOW.value,
+        help="Massman geometry from network defaults: allow, flag (warn) or forbid.",
+    )
+
     return parser.parse_args()
 
 
@@ -198,6 +233,12 @@ def main() -> None:
     elif args.target == "L2-zarr":
         fn = update_L2_zarr_for_site if args.update else build_L2_zarr_for_site
         result = fn(args.site, output_dir=args.output_dir)
+    elif args.target == "L3-zarr":
+        result = build_L3_zarr_for_site(
+            args.site,
+            output_dir=args.output_dir,
+            geometry_policy=args.geometry_policy,
+        )
     else:
         result = build_L2_nc_from_zarr_for_site(
             args.site,
