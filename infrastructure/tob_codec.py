@@ -31,8 +31,12 @@ def read_tob(files: Path | list[Path]) -> tuple[pd.DataFrame, dict]:
 
     Returns:
         (data, metadata) where data has a DatetimeIndex named TIMESTAMP and
-        metadata is a dict with keys 'format', 'info', and 'headers'.
-        'info' is the flat list of values from the Campbell info line.
+        metadata is a dict with keys 'format', 'info', 'toa5_info' and
+        'headers'. 'info' is the flat list of values from the Campbell info
+        line, as in the TOB file. 'toa5_info' is the info line for the same
+        data written as TOA5: "TOA5", the seven shared fields, then the
+        table name (a TOB3 info line ends with the file's creation date
+        instead, and keeps the table name on its second line).
         'headers' is [variables, units, sampling] — each a list excluding
         TIMESTAMP, matching the convention used by toa5_writer.
 
@@ -170,17 +174,28 @@ def _build_metadata(raw_meta: list, fmt: str) -> dict:
     """Assemble the (format, info, headers) metadata dict from raw header rows."""
     meta = list(raw_meta)
     if fmt == "TOB3":
-        meta.pop(1)  # remove the TOB3-specific frame-descriptor line
+        # The TOB3-specific frame-descriptor line; it starts with the table name.
+        table_name = meta.pop(1)[0]
+    else:
+        table_name = meta[0][len(_INFO_NAMES)]
 
     info = list(meta[0][: len(_INFO_NAMES) + 1])
+    toa5_info = ["TOA5", *info[1 : len(_INFO_NAMES)], table_name]
 
     # Strip TIMESTAMP (first entry) from each header list — the writer
     # adds it back, matching the convention in raw_data_loader / toa5_writer.
     variables = meta[1][1:]
     units = meta[2][1:]
-    sampling = meta[3][1:]
+    # read_cs_files fills TOB3's RECORD (and TIMESTAMP) sampling with " ";
+    # TOB1 and LoggerNet's TOA5 files leave it empty.
+    sampling = [s.strip() for s in meta[3][1:]]
 
-    return {"format": fmt, "info": info, "headers": [variables, units, sampling]}
+    return {
+        "format": fmt,
+        "info": info,
+        "toa5_info": toa5_info,
+        "headers": [variables, units, sampling],
+    }
 
 
 def _condition_dtypes(data: pd.DataFrame) -> pd.DataFrame:

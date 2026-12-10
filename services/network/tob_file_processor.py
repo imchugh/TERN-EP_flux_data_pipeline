@@ -122,7 +122,7 @@ def process_daily_tob_files(site: str, is_aux: bool = False) -> list[Path]:
                     data=subset,
                     headers=metadata["headers"],
                     file_path=out_file,
-                    info=metadata["info"],
+                    info=metadata["toa5_info"],
                 )
                 written.append(out_file)
                 logger.info("wrote_toa5", extra={"file": filename})

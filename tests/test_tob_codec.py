@@ -70,3 +70,35 @@ class TestSplitByInterval(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestToa5Info(unittest.TestCase):
+    """A converted file's info line must say TOA5 and end with the table name."""
+
+    SHARED = ["Site_EC", "CR6", "123", "OS", "CPU:p.CR6", "1"]
+    COLUMNS = [["TIMESTAMP", "RECORD", "Ux"], ["TS", "RN", "m/s"], ["", "", "Smp"]]
+
+    def test_tob3_takes_table_name_from_frame_descriptor_line(self):
+        # As read_cs_files returns it: TIMESTAMP/RECORD sampling set to " ".
+        raw = [
+            ["TOB3", *self.SHARED, "2026-07-25 00:00:00"],
+            ["ts_data", "100 MSEC", "1000", "864000", "1234", "Sec100Usec"],
+            ["TIMESTAMP", "RECORD", "Ux"],
+            ["TS", "RN", "m/s"],
+            [" ", " ", "Smp"],
+            ["DATETIME", "ULONG", "IEEE4B"],
+        ]
+        meta = tob._build_metadata(raw, "TOB3")
+        self.assertEqual(meta["toa5_info"], ["TOA5", *self.SHARED, "ts_data"])
+        self.assertEqual(meta["info"][0], "TOB3")  # the TOB line itself is kept
+        self.assertEqual(
+            meta["headers"], [["RECORD", "Ux"], ["RN", "m/s"], ["", "Smp"]]
+        )
+
+    def test_tob1_takes_table_name_from_info_line(self):
+        raw = [["TOB1", *self.SHARED, "Flux"], *self.COLUMNS, ["ULONG", "IEEE4B"]]
+        meta = tob._build_metadata(raw, "TOB1")
+        self.assertEqual(meta["toa5_info"], ["TOA5", *self.SHARED, "Flux"])
+        self.assertEqual(
+            meta["headers"], [["RECORD", "Ux"], ["RN", "m/s"], ["", "Smp"]]
+        )
