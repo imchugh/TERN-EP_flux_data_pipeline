@@ -24,6 +24,7 @@ TASK_DATASET = {
     "rebuild_L1_zarr": "flux_slow",
     "rebuild_L1_nc": "flux_slow",
     "rebuild_L2_zarr": "flux_slow",
+    "rebuild_L3_zarr": "flux_slow",
     "push_slow_flux": "flux_slow",
     "pull_slow_flux": "flux_slow",
     "update_EddyPro_master": "flux_slow",

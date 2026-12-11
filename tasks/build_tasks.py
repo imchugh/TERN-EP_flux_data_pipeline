@@ -95,6 +95,21 @@ def rebuild_L2_zarr(site: str) -> dict:
 
 
 @register
+def rebuild_L3_zarr(site: str) -> dict:
+    """Full rebuild of the site's whole-history L3 Zarr store from its L2 store.
+
+    Applies the site's resolved L3 config (site_configs operational/L3) to the
+    entire L2 store and overwrites the L3 store. Scheduled nightly, chained
+    after rebuild_L2_zarr. Massman geometry from network defaults is allowed
+    (the facts L3 defaulted are recorded in the store's l3_defaulted attr).
+    """
+    from orchestration import build_runner
+
+    store_path = build_runner.build_L3_zarr_for_site(site)
+    return {"status": "success", "store_path": str(store_path)}
+
+
+@register
 def construct_toa5_from_nc(site: str) -> dict:
     """Rebuild the legacy-format merged TOA5 file (RTMC) from the L1 Zarr store.
 
