@@ -150,7 +150,7 @@ def get_missing_records(
 
 @cache
 def _range_defaults() -> dict:
-    """Shared plausible-value bounds (configs/qc/_range_defaults.yml), loaded once."""
+    """Shared plausible-value bounds (configs/L2/_range_defaults.yml), loaded once."""
     return load_range_defaults()
 
 

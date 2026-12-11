@@ -19,7 +19,7 @@ from fluxcore import get_calculation, load_range_defaults, lookup_default_range
 
 from fluxtools import toa5_writer
 from infrastructure import config_loader
-from services.metadata.qc_config_loader import load_site_qc_config
+from services.metadata.L2_config_loader import load_site_qc_config
 
 logger = logging.getLogger(__name__)
 

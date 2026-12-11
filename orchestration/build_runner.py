@@ -4,8 +4,8 @@
 fluxcore's builders (build_L1_zarr, build_L1_nc, build_L2_zarr,
 build_L2_nc, build_L3_zarr) take a SiteContext / SiteQCConfig / L3 config and
 explicit directories. These wrappers resolve a bare TERN site name to those:
-the context via SiteRegistry, the QC config via qc_config_loader, the L3
-config via l3_config_loader, the
+the context via SiteRegistry, the QC config via L2_config_loader, the L3
+config via L3_config_loader, the
 directories via the homogenised_data streams in configs/paths.yml, and the
 network global attributes from configs/nc_metadata.yml.
 
@@ -40,8 +40,8 @@ from fluxcore import (
 )
 
 from infrastructure import config_loader, paths
-from services.metadata.l3_config_loader import load_site_l3_config
-from services.metadata.qc_config_loader import load_site_qc_config
+from services.metadata.L2_config_loader import load_site_qc_config
+from services.metadata.L3_config_loader import load_site_L3_config
 from services.metadata.site_registry import SiteRegistry
 
 SITE_REGISTRY = SiteRegistry()
@@ -142,7 +142,7 @@ def build_L3_zarr_for_site(
 ) -> pathlib.Path:
     """Full rebuild of a site's L3 Zarr store (see build_L3_zarr.build)."""
     return build_L3_zarr.build(
-        load_site_l3_config(site),
+        load_site_L3_config(site),
         output_dir=output_dir or paths.homogenised_zarr_dir("L3"),
         l2_dir=l2_dir or paths.homogenised_zarr_dir("L2"),
         geometry_policy=GeometryPolicy(geometry_policy),

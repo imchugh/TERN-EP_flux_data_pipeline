@@ -147,7 +147,7 @@ def _long_name_for(var_name: str, var_data: dict) -> str:
 def _valid_units_for(var_name: str, var_data: dict, input_attrs: dict) -> list[str]:
     """Return the units fluxcore accepts for one input of var_name.
 
-    Same rule as fluxcore's runtime_config_builder: the quantity's units
+    Same rule as fluxcore's L1_config_builder: the quantity's units
     resolved for the variable's type and the input's own raw statistic
     (else the variable's), so variances get squared units and quality
     flags 'dimensionless'. Counter units are a placeholder fluxcore doesn't

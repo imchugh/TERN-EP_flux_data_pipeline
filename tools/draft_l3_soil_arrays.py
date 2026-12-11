@@ -130,7 +130,7 @@ def to_yaml(arrays):
 
 
 HEADER = """\
-# L3 config for {site}: deltas over fluxcore's configs/l3/_l3_defaults.yml (DRAFT).
+# L3 config for {site}: deltas over fluxcore's configs/L3/_L3_defaults.yml (DRAFT).
 #
 # soil_arrays drafted by tools/draft_l3_soil_arrays.py from the L2 store's
 # variable names ({date}): review against the site's installation.

@@ -2,17 +2,17 @@
 """TERN-adapter orchestration for loading a site's SiteRuntimeConfig.
 
 Responsibilities (TERN-specific only — generic assembly lives in
-fluxcore.services.metadata.runtime_config_builder):
+fluxcore.services.metadata.L1_config_builder):
     - instrument name validation against the TERN instrument registry
       (via instrument_registry)
     - instrument URI resolution against the TERN RDF vocab
     - resolving where the site's raw input files live, via
       infrastructure.paths / configs/paths.yml
     - delegating structural validation and object assembly to
-      runtime_config_builder
+      L1_config_builder
 
 load_runtime_config(file_path) is the TERN-integrated equivalent of
-runtime_config_builder.build_runtime_config_from_file(file_path): same
+L1_config_builder.build_runtime_config_from_file(file_path): same
 structural validation, plus TERN instrument-name/URI resolution and
 raw-data path resolution threaded through as enrichment.
 """
@@ -97,13 +97,13 @@ def load_runtime_config(file_path: Path) -> SiteRuntimeConfig:
     """Assemble a SiteRuntimeConfig from a site YAML config file.
 
     Four phases:
-        1. Structural validation  — YAML schema (site_config_schema)
+        1. Structural validation  — YAML schema (L1_config_schema)
         2. Instrument validation  — all instrument names against TERN registry
            (skipped, per content hash, when a prior clean pass is cached —
            see instrument_validation_cache)
         3. Path resolution        — site's raw-data and patch directories,
            via infrastructure.paths / configs/paths.yml
-        4. Build                  — delegated to runtime_config_builder
+        4. Build                  — delegated to L1_config_builder
 
     Args:
         file_path: absolute path to the site config YAML.
