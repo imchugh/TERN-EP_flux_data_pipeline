@@ -14,8 +14,8 @@ config names its arrays explicitly. This drafts them, for review, by matching na
 - below-plate sensors only where no sensor sits above the plate;
 - at most MAX_SENSORS per list: the first is the array's own, the rest fallbacks.
 
-    python -m tools.draft_l3_soil_arrays [SITE ...]          # print
-    python -m tools.draft_l3_soil_arrays --write [SITE ...]  # add to L3 configs
+    python -m tools.draft_L3_soil_arrays [SITE ...]          # print
+    python -m tools.draft_L3_soil_arrays --write [SITE ...]  # add to L3 configs
 
 --write adds a soil_arrays section to a site's L3 config (creating the file if
 needed, before its `series:` line if it has one) and skips files that have one.
@@ -132,7 +132,7 @@ def to_yaml(arrays):
 HEADER = """\
 # L3 config for {site}: deltas over fluxcore's configs/L3/_L3_defaults.yml (DRAFT).
 #
-# soil_arrays drafted by tools/draft_l3_soil_arrays.py from the L2 store's
+# soil_arrays drafted by tools/draft_L3_soil_arrays.py from the L2 store's
 # variable names ({date}): review against the site's installation.
 
 site: {site}

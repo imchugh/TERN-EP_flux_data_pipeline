@@ -16,8 +16,8 @@ REVIEW comments mark: no Ta probe at EC height; a source whose name and height
 attr disagree (by more than 1 m and 20% of the named height: names are nominal);
 a source that has never reported.
 
-    python -m tools.draft_l3_met_series [SITE ...]          # print
-    python -m tools.draft_l3_met_series --write [SITE ...]  # add to L3 configs
+    python -m tools.draft_L3_met_series [SITE ...]          # print
+    python -m tools.draft_L3_met_series --write [SITE ...]  # add to L3 configs
 
 --write appends co2 and series sections to a site's L3 config (dropping an empty
 `series:` header) and skips files that already have entries under either.
